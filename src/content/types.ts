@@ -1,0 +1,95 @@
+export type City = "shanghai" | "hangzhou" | "chengdu";
+
+/** Text may contain links written as [label](https://...) or [label](/safety). */
+export type Block = string | { list: string[] } | { steps: { title: string; body: string }[] };
+
+export type Section = { id: string; title: string; blocks: Block[] };
+
+export type ProsePage = {
+  metaTitle: string;
+  description: string;
+  title: string;
+  lead: string;
+  sections: Section[];
+};
+
+export type Day = { city: City; title: string; body: string };
+
+export const proseSlugs = [
+  "yes-visa",
+  "safety",
+  "faq",
+  "about",
+  "contact",
+  "privacy",
+  "terms",
+  "refunds",
+] as const;
+export type ProseSlug = (typeof proseSlugs)[number];
+
+export const slugs = ["program", ...proseSlugs] as const;
+export type Slug = (typeof slugs)[number];
+
+export type Content = {
+  htmlLang: string;
+  ui: {
+    skip: string;
+    homeLabel: string;
+    menu: string;
+    mainNav: string;
+    nav: { slug: Slug; label: string }[];
+    legalNav: { slug: Slug; label: string }[];
+    otherLanguage: string;
+    register: string;
+    registerNote: string;
+    onThisPage: string;
+    newTab: string;
+  };
+  footer: { company: string; independence: string; emailLabel: string };
+  notFound: { title: string; body: string; home: string };
+  days: Day[];
+  cities: Record<City, { name: string; otherName: string; theme?: string; nights: string; host?: string; summary: string; arrive?: string }>;
+  home: {
+    metaTitle: string;
+    description: string;
+    /** A line above the title, naming the program. */
+    kicker?: string;
+    title: string[];
+    lead: string;
+    intro: string;
+    itineraryLink: string;
+    facts: { label: string; value: string }[];
+    board: {
+      title: string;
+      label: string;
+      hint: string;
+      day: (n: number, city: string) => string;
+      previous: string;
+      next: string;
+    };
+    games: {
+      title: string;
+      lead: string;
+      items: { kind: "go" | "xiangqi" | "chess"; name: string; body: string; alt: string }[];
+    };
+    citiesTitle: string;
+    parents: { title: string; items: { title: string; body: string }[]; more: string };
+    status: {
+      title: string;
+      lead: string;
+      groups: { title: string; rows: { label: string; value: string }[] }[];
+    };
+    closing: { title: string; body: string; email: string };
+  };
+  program: {
+    metaTitle: string;
+    description: string;
+    title: string;
+    lead: string;
+    draft: string;
+    dayLabel: (n: number) => string;
+    pace: Section;
+    cost: Section;
+  };
+  pages: Record<ProseSlug, ProsePage>;
+};
