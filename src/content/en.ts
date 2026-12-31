@@ -640,8 +640,8 @@ export const en: Content = {
               list: [
                 "You’re 16 or older. Applicants aged 16 and 17 need written consent from a parent or guardian.",
                 "You’re a citizen of the United States, a European country or Australia.",
-                "YES generally accepts people aged 13 to 45. If you’re over 45, write to us first, because you may not be able to get an invitation letter.",
-                "YES requires an accompanying guardian for participants under 18. We’re still working out that plan, and we’ll give parents the details and the consent forms in writing before applications open. [Parents don’t travel with the group](/faq#parents).",
+                "YES generally accepts people aged 13 to 45, mainly students, young scholars and young professionals. If you’re over 45, write to us first, because you may not be able to get an invitation letter.",
+                "YES requires accompanying guardians for participants under 18, one for every five to ten of them. A guardian can hold any nationality and must be no older than 65. We plan for our leaders or accompanying staff to take this role, and we’ll give parents the details and the consent forms in writing before applications open. [Parents don’t travel with the group](/faq#parents).",
               ],
             },
             "Chinese citizens can’t take part through YES, even if they study in the US. If you hold more than one nationality or aren’t sure where you stand, [write to us](/contact) before you apply.",
@@ -675,7 +675,7 @@ export const en: Content = {
                 },
                 {
                   title: "Information session and application",
-                  body: "Come to the [information session](/contact#session), read the itinerary, the price and the participation agreement, and then decide whether to apply.",
+                  body: "Come to the [information session](/contact#session), read the itinerary, the price and the participation agreement, and then decide whether to apply. See [what you’ll need](/yes-visa#documents).",
                 },
                 {
                   title: "We review your application",
@@ -695,6 +695,24 @@ export const en: Content = {
                 },
               ],
             },
+          ],
+        },
+        {
+          id: "documents",
+          title: "What you’ll need when you apply",
+          blocks: [
+            "Our host university uses these details to apply to YES for your invitation letter. We’ll ask for them only when you apply. The [interest form](form) doesn’t ask for passport details, so for now this list is just to help you prepare.",
+            {
+              rows: [
+                { label: "About you", value: "Your name as it appears in your passport, your Chinese name if you have one, gender, date of birth, nationality, the country and state you live in, and your email address" },
+                { label: "School or work", value: "What you do now, such as high school student or undergraduate, the full name of your school or employer, whether it’s public or private, what type of school it is, and your field of study" },
+                { label: "Passport and visa", value: "Your passport number and its expiration date, the type of visa you plan to apply for, and the Chinese embassy or consulate where you’ll apply" },
+                { label: "Visiting China", value: "Whether this is your first visit" },
+              ],
+            },
+            "YES asks the host university to enter complete details for everyone in the group at least 30 days before the group arrives in China. Our own deadline will be earlier, and we’ll announce it when applications open, so please get your passport ready in good time.",
+            "We fill in the arrival date and the length of stay for the whole group.",
+            "Please don’t send passport details through the interest form or by ordinary email. Before we collect any of this, we’ll tell you in writing what it’s for, how to send it and who will receive it.",
           ],
         },
         {
@@ -744,7 +762,7 @@ export const en: Content = {
           blocks: [
             "Participants aged 16 and 17 need written consent from a parent or guardian. They will room separately from adults, and rooms are assigned by gender.",
             "Participants under 18 may not go out on their own in China. In free time, a leader or an accompanying teacher goes with them.",
-            "YES requires an accompanying guardian for participants under 18. We’re still working out that plan: who the guardians are, what they’re responsible for, how many participants each one looks after, and who is with them on the international flights. We’ll give parents the details and the consent forms in writing before applications open. [Parents don’t travel with the group](/faq#parents).",
+            "YES requires accompanying guardians for participants under 18, one for every five to ten of them, and no guardian may be older than 65. We plan for our leaders or accompanying staff to take this role and will keep to that ratio. Before applications open, we’ll tell parents in writing who the guardians are, what they’re responsible for and who is with participants on the international flights, and we’ll send the consent forms. [Parents don’t travel with the group](/faq#parents).",
           ],
         },
         {
@@ -885,7 +903,7 @@ export const en: Content = {
           id: "passport",
           title: "What about my passport and visa?",
           blocks: [
-            "US citizens need a valid passport and a Chinese visa. To apply, your passport must have more than six months of validity left and at least two blank visa pages. Citizens of Australia and most European countries can currently visit for up to 30 days without a visa. See [YES and visas](/yes-visa#visa).",
+            "US citizens need a valid passport and a Chinese visa. To apply, your passport must have more than six months of validity left and at least two blank visa pages. Citizens of Australia and most European countries can currently visit for up to 30 days without a visa. See [YES and visas](/yes-visa#visa), and [what you’ll need when you apply](/yes-visa#documents).",
           ],
         },
         {
@@ -1061,7 +1079,7 @@ export const en: Content = {
       metaTitle: "Privacy | Serica",
       description: "What information Serica collects through this website and the interest form, and what we do with it.",
       title: "Privacy",
-      lead: "Last updated December 27, 2026.",
+      lead: "Last updated December 30, 2026.",
       sections: [
         {
           id: "website",
@@ -1074,7 +1092,7 @@ export const en: Content = {
           id: "form",
           title: "The interest form",
           blocks: [
-            "The form runs on Google Forms. It asks for your name, your email address, whether you’re a student, parent or teacher, and which program interests you. You can also give a phone number or WeChat ID, your school, a parent’s email address, the activities that interest you most and a question.",
+            "The form runs on Google Forms. It asks for your name, your email address, whether you’re a student, parent or teacher, the participant’s age range, and which program interests you. If the participant is under 18, it also asks for a parent’s or guardian’s email address. You can also give a phone number or WeChat ID, your school, the participant’s nationality, when you’d like to travel, the activities that interest you most and a question.",
             "We use this to send you information about the program and to answer you. We don’t sell it. Google also handles the data under [its own privacy policy](https://policies.google.com/privacy).",
           ],
         },
@@ -1089,7 +1107,7 @@ export const en: Content = {
           id: "sensitive",
           title: "Passport and health information",
           blocks: [
-            "We don’t ask for passport or health information on this website or in the interest form. If you apply later, we’ll tell you in writing what we need, why we need it and who will see it.",
+            "We don’t ask for passport numbers, passport scans or health information on this website or in the interest form. If you apply later, we’ll tell you in writing what we need, why we need it and who will see it.",
           ],
         },
         {
