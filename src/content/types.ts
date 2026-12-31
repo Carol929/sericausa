@@ -13,7 +13,10 @@ export type ProsePage = {
   sections: Section[];
 };
 
-export type Day = { city: City; title: string; body: string };
+/** The square drawings, see ExperienceArt. */
+export type Art = "sachet" | "pipa" | "hanfu" | "go" | "lake" | "opera" | "tea" | "panda";
+
+export type Day = { city: City; title: string; body: string; art?: Art };
 
 export const proseSlugs = [
   "yes-visa",
@@ -66,11 +69,13 @@ export type Content = {
       day: (n: number, city: string) => string;
       previous: string;
       next: string;
+      /** Shown below the itinerary. */
+      note: string;
     };
-    threads: {
+    experiences: {
       title: string;
       lead: string;
-      items: { kind: "campus" | "culture" | "city"; name: string; body: string; alt: string }[];
+      items: { art: Art; city: City; name: string; body: string; alt: string }[];
     };
     citiesTitle: string;
     parents: { title: string; items: { title: string; body: string }[]; more: string };

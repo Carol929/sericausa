@@ -1,4 +1,5 @@
 import { Blocks } from "@/components/Blocks";
+import { ExperienceArt } from "@/components/ExperienceArt";
 import { RegisterButton } from "@/components/RegisterButton";
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/Scene";
@@ -47,6 +48,7 @@ export function Program({ locale }: { locale: Locale }) {
                             {day.title}
                           </h3>
                           <p>{day.body}</p>
+                          {day.art && <ExperienceArt kind={day.art} alt="" />}
                         </div>
                       </Reveal>
                     </li>

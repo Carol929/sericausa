@@ -46,67 +46,74 @@ export const en: Content = {
     {
       city: "shanghai",
       title: "Arrive in Shanghai",
-      body: "We meet you at the airport and check in together. In the evening the leaders go over safety and how the trip will work.",
+      body: "We meet you at the airport and check in together. Over your first dinner in China you get to know the group, and the leaders go over safety and the two weeks ahead.",
     },
     {
       city: "shanghai",
       title: "Meet the host university",
-      body: `Opening ceremony at ${hosts.shanghai?.en ?? "our host university"}, and your first meeting with the Chinese students.`,
+      body: `Opening ceremony at ${hosts.shanghai?.en ?? "our host university"}, then a look around campus. You and the Chinese students tell each other about yourselves and your hometowns, and the day ends with a welcome dinner.`,
     },
     {
       city: "shanghai",
       title: "Sharing traditions",
-      body: "A day of swapping traditions with Chinese students. It might include board games or hanfu, traditional Chinese dress.",
+      body: "Chinese students teach you something of theirs, and you teach them something of yours. You might try on hanfu, traditional Chinese dress, learn Go or Chinese chess, then show them how you play chess at home. The university will settle the exact activities.",
+      art: "hanfu",
     },
     {
       city: "shanghai",
-      title: "Scent, old and new",
-      body: "China’s incense tradition and how modern perfume is made, with a chance to make something yourself.",
+      title: "Make a scented sachet",
+      body: "In the morning, see how a modern perfume is put together and mix a scent you like. In the afternoon, learn about China’s long incense tradition, smell your way through the spices and herbs, and make a sachet to take home.",
+      art: "sachet",
     },
     {
       city: "shanghai",
-      title: "Language, calligraphy and traditional arts",
-      body: "Try Chinese language and calligraphy, and meet student clubs that perform traditional arts.",
+      title: "Calligraphy and the pipa",
+      body: "Pick up some everyday Chinese and write characters with a brush. Then hear the pipa, a four-stringed lute, played up close and try it yourself. You’ll also meet student clubs that practice traditional arts.",
+      art: "pipa",
     },
     {
       city: "shanghai",
       title: "Exploring Shanghai",
-      body: "A day in the city, with museums and historic neighborhoods.",
+      body: "Ancient bronzes, ceramics and paintings at a museum, then a walk along Suzhou Creek to the Bund, where century-old buildings face the towers across the river. In the evening, see the old town lit up.",
     },
     {
       city: "hangzhou",
       title: "Train to Hangzhou",
-      body: "About an hour by high-speed train, then a first cultural visit in the city.",
+      body: "About an hour by high-speed train. In the afternoon we plan to visit a museum or cultural center to see how people in China have played and relaxed for centuries. The evening is free.",
     },
     {
       city: "hangzhou",
       title: "West Lake, silk and tea",
-      body: "Time at West Lake, and a look at the silk and tea Hangzhou is known for.",
+      body: "Walk the long causeway across West Lake, past arched bridges and willows. See how silk goes from cocoon to cloth, then visit a tea garden to learn how Longjing green tea is picked and pan-dried, and sit down for a cup.",
+      art: "lake",
     },
     {
       city: "hangzhou",
       title: "A slow morning and a campus visit",
-      body: "The morning is free. In the afternoon we plan to visit a university campus in Hangzhou.",
+      body: "Sleep in, or spend the morning as you like. In the afternoon we plan to visit a university campus in Hangzhou and see where Chinese students study and live.",
     },
     {
       city: "chengdu",
-      title: "Fly to Chengdu",
-      body: "About three hours by air, then a first taste of Chengdu’s teahouse culture.",
+      title: "Teahouses and Sichuan opera",
+      body: "Fly to Chengdu, about three hours. Settle into an old teahouse and learn to drink from a lidded bowl, the way locals do. That evening, or another night in Chengdu, we plan to see Sichuan opera and its face changing, where a performer’s painted mask switches in a blink.",
+      art: "opera",
     },
     {
       city: "chengdu",
       title: "A day with giant pandas",
-      body: "Watch the pandas and learn how they’re studied and protected. Visitors can’t touch or hold the animals.",
+      body: "We go in early, when the pandas are most active, to watch them eat bamboo, climb and play. Guides explain how they live, what they eat and how they’re bred and protected, and we plan for you to help make panda food. Everyone stays at a safe distance, so there’s no touching or holding.",
+      art: "panda",
     },
     {
       city: "chengdu",
       title: "Chinese medicine at a university",
-      body: "We plan to visit a university in Chengdu to learn about traditional Chinese medicine and meet students.",
+      body: "We plan to visit a university in Chengdu, with its campus and a museum of Chinese medicine. Get to know common herbs, find out how they turn up in everyday life, and meet the students. The university will choose the hands-on activity.",
     },
     {
       city: "chengdu",
       title: "Mahjong and a farewell",
-      body: "Learn mahjong and its place in Chinese social life, with time to see more of Chengdu. In the evening, the closing ceremony, where you get your certificate.",
+      body: "Learn where mahjong comes from and how it’s played in Sichuan, then sit down for a few games, with no money involved. In the afternoon, visit a museum or a lively part of the city. The closing ceremony and dinner are in the evening, and you get your certificate.",
+      art: "tea",
     },
     {
       city: "chengdu",
@@ -122,7 +129,7 @@ export const en: Content = {
       nights: "6 nights",
       host: hosts.shanghai ? `Hosted by ${shanghaiHost}` : "To be hosted by a university in Shanghai",
       summary:
-        "Time on campus with Chinese students, scent, calligraphy and traditional arts, then the city’s museums and historic neighborhoods.",
+        "Make a scented sachet, write with a brush and try the pipa alongside Chinese students, then see the museums, the Bund and the old town.",
     },
     hangzhou: {
       name: "Hangzhou",
@@ -131,7 +138,7 @@ export const en: Content = {
       host: `A visit to ${hangzhouHost}`,
       arrive: "About 1 hour by train from Shanghai",
       summary:
-        "West Lake, silk and tea, and a visit to a university campus.",
+        "Walk along West Lake, see how silk is made, drink Longjing tea in a tea garden, and visit a university campus.",
     },
     chengdu: {
       name: "Chengdu",
@@ -139,18 +146,18 @@ export const en: Content = {
       nights: "4 nights",
       arrive: "About 3 hours by air from Hangzhou",
       summary:
-        "Teahouses, giant pandas and mahjong, and a visit to a university to learn about Chinese medicine.",
+        "Lidded bowls of tea, Sichuan opera, mahjong and giant pandas, and a visit to a university to learn about Chinese medicine.",
     },
   },
 
   home: {
     metaTitle: "Serica | US–China youth exchange, spring 2027",
     description:
-      "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and young people aged 16 and up. Campus life, traditional culture and three very different cities.",
+      "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and young people aged 16 and up. Make a scented sachet, try the pipa, see Sichuan opera and spend a day with giant pandas.",
     title: ["See China", "through its students"],
     lead: "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and other young people aged 16 and up.",
     intro:
-      "Spend time on campus with Chinese students, try calligraphy and other traditional arts, sit down for tea in Chengdu, and see giant pandas.",
+      "Make a scented sachet and try the pipa in Shanghai. Drink green tea near West Lake in Hangzhou. Watch masks change in a blink at the Sichuan opera, and spend a day with giant pandas in Chengdu.",
     itineraryLink: "See all 14 days",
     facts: [
       { label: "When", value: "Early April or early May 2027" },
@@ -164,28 +171,67 @@ export const en: Content = {
       day: (n, city) => `Day ${n}, ${city}`,
       previous: "Previous day",
       next: "Next day",
+      note: "This is a draft. The final itinerary will be confirmed after you sign up.",
     },
-    threads: {
-      title: "Campus, culture and city life",
-      lead: "Three threads run through the trip, from the old water country around Shanghai and Hangzhou to the teahouses of Sichuan.",
+    experiences: {
+      title: "Things you’ll get to try",
+      lead: "Many of these are hands-on. They’re the plan so far, and the final itinerary will confirm them.",
       items: [
         {
-          kind: "campus",
-          name: "Campus",
-          body: "Join classes and activities with Chinese students. They’ll share what they’re interested in, and you can do the same.",
-          alt: "The corner of a Go board after five moves",
+          art: "sachet",
+          city: "shanghai",
+          name: "Make a scented sachet",
+          body: "Smell your way through traditional spices and herbs, pick the ones you like, and make a sachet to take home.",
+          alt: "A red embroidered sachet hanging from a knotted cord, with star anise and cinnamon beside it",
         },
         {
-          kind: "culture",
-          name: "Traditional culture",
-          body: "Calligraphy, incense, silk, tea and Chinese medicine, with chances to try things with your own hands.",
+          art: "pipa",
+          city: "shanghai",
+          name: "Try the pipa",
+          body: "Hear this four-stringed lute played up close, then pluck a few notes yourself.",
+          alt: "A pipa leaning to one side, its strings still moving",
+        },
+        {
+          art: "hanfu",
+          city: "shanghai",
+          name: "Put on hanfu",
+          body: "Try traditional Chinese dress, find out what the collar, sash and patterns mean, and take photos with Chinese students.",
           alt: "A pale green hanfu robe with a red sash, hanging from a wooden rod",
         },
         {
-          kind: "city",
-          name: "City life",
-          body: "Old neighborhoods in Shanghai, West Lake in Hangzhou, then teahouses, mahjong and giant pandas in Chengdu.",
+          art: "go",
+          city: "shanghai",
+          name: "Trade skills with students",
+          body: "Learn Go or Chinese chess from Chinese students, and teach them something you love.",
+          alt: "The corner of a Go board after five moves",
+        },
+        {
+          art: "lake",
+          city: "hangzhou",
+          name: "West Lake, silk and tea",
+          body: "Walk by the lake, see how silk is woven, and drink Longjing tea in a tea garden.",
+          alt: "A round silk fan painted with West Lake, a bridge and a pagoda, next to a cup of green tea",
+        },
+        {
+          art: "opera",
+          city: "chengdu",
+          name: "Sichuan opera",
+          body: "Watch performers switch from one painted face to another in the turn of a head.",
+          alt: "A red and white Sichuan opera face under a headdress with colored pompoms",
+        },
+        {
+          art: "tea",
+          city: "chengdu",
+          name: "Teahouses and mahjong",
+          body: "Settle into an old teahouse, learn to drink from a lidded bowl, and join a table for mahjong.",
           alt: "A covered tea bowl on a teahouse table, next to two mahjong tiles",
+        },
+        {
+          art: "panda",
+          city: "chengdu",
+          name: "Giant pandas",
+          body: "Watch them eat and climb, learn how they live, and help make their food.",
+          alt: "A giant panda sitting in a bamboo grove, eating bamboo",
         },
       ],
     },
@@ -252,11 +298,11 @@ export const en: Content = {
   program: {
     metaTitle: "Program and itinerary | Serica",
     description:
-      "The draft day-by-day itinerary for Serica’s spring 2027 exchange: 6 nights in Shanghai, 3 in Hangzhou and 4 in Chengdu.",
+      "The draft day-by-day itinerary for Serica’s spring 2027 exchange: sachet making and pipa in Shanghai, West Lake and tea in Hangzhou, Sichuan opera and pandas in Chengdu.",
     title: "14 days in Shanghai, Hangzhou and Chengdu",
-    lead: "Six nights in Shanghai, three in Hangzhou and four in Chengdu, with classes and activities alongside Chinese students in Shanghai and a university visit planned in Chengdu.",
+    lead: "Six nights in Shanghai, three in Hangzhou and four in Chengdu, from sachet making and pipa with Chinese students to Sichuan opera and giant pandas.",
     draft:
-      "This is a draft, and it lists only the main plan for each day. We’re still agreeing dates and visits with our hosts, so the order or a particular visit may change. Everyone who applies will get the final itinerary in writing.",
+      "This is a draft. The final itinerary will be confirmed after you sign up, and you’ll get it in writing. We’re still agreeing dates and visits with our hosts, so the order or a particular visit may change.",
     dayLabel: (n) => `Day ${n}`,
     pace: {
       id: "pace",
@@ -265,7 +311,7 @@ export const en: Content = {
         {
           list: [
             "Each day is planned around no more than two main blocks of activity, with time to rest. Most evenings are free. Under-18s go out only with a leader or an accompanying teacher.",
-            "No required shopping and no commercial shows.",
+            "No required shopping stops.",
             "Two people to a room, with rooms assigned by gender.",
             "A private coach for travel inside each city.",
           ],
@@ -277,7 +323,7 @@ export const en: Content = {
       title: "What it costs",
       blocks: [
         "We haven’t set the price yet. We’re still confirming which costs in China our hosts will cover.",
-        "You will pay for your own international flights, and we recommend booking them together with the group. Before anyone is asked to pay us, we’ll publish the price with a written list of what it includes and what it doesn’t.",
+        "You will pay for your own international flights. The whole group plans to take the same flights, seated together where possible, and we expect you to pay the airline or ticket agent directly. Before anyone is asked to pay us, we’ll publish the price with a written list of what it includes and what it doesn’t.",
         "Registering interest is free.",
       ],
     },
@@ -505,7 +551,7 @@ export const en: Content = {
           id: "experience",
           title: "Do I need experience for the cultural activities?",
           blocks: [
-            "No. Calligraphy, board games and the rest all start from the basics. If you have a skill or hobby of your own, you’re welcome to share it.",
+            "No. Sachet making, calligraphy, the pipa, mahjong and the rest all start from the basics. If you have a skill or hobby of your own, you’re welcome to share it.",
           ],
         },
         {
@@ -519,7 +565,7 @@ export const en: Content = {
           id: "cost",
           title: "How much does it cost?",
           blocks: [
-            "We haven’t set the price yet. We’ll publish it in writing, with a list of what’s included, before anyone is asked to pay. You will pay for your own international flights.",
+            "We haven’t set the price yet. We’ll publish it in writing, with a list of what’s included, before anyone is asked to pay. You will pay for your own international flights, and we expect that payment to go straight to the airline or ticket agent.",
           ],
         },
         {
@@ -554,7 +600,7 @@ export const en: Content = {
           id: "flights",
           title: "How do I book my flights?",
           blocks: [
-            "You pay for your own international flights. We recommend booking together, into Shanghai and home from Chengdu, so that everyone travels as one group. We’ll send the flight details once the dates are set. Please don’t buy a ticket before we confirm the dates in writing.",
+            "The whole group plans to take the same flights, into Shanghai and home from Chengdu, seated together where possible. You pay for your own ticket, and we expect that payment to go straight to the airline or ticket agent. We’ll send the flights, the fare and how to pay once the dates are set. Please don’t buy a ticket before we confirm the dates in writing.",
           ],
         },
         {
@@ -785,7 +831,7 @@ export const en: Content = {
           id: "flights",
           title: "International flights",
           blocks: [
-            "The rules of the airline or ticket seller apply to changes and refunds. We recommend booking a round trip together with the group. Please wait to book until we’ve confirmed the dates in writing.",
+            "The rules of the airline or ticket seller apply to changes and refunds. The whole group plans to take the same flights, and we expect you to pay the airline or ticket agent directly. Please wait to book until we’ve confirmed the dates in writing.",
           ],
         },
         {

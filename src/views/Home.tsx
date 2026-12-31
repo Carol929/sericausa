@@ -1,10 +1,10 @@
 import { DayRoute } from "@/components/DayRoute";
+import { ExperienceArt } from "@/components/ExperienceArt";
 import { RegisterButton } from "@/components/RegisterButton";
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/Scene";
 import { SilkRibbon } from "@/components/SilkRibbon";
 import { RichText, SmartLink } from "@/components/links";
-import { ThreadArt } from "@/components/ThreadArt";
 import { getContent } from "@/content";
 import type { City } from "@/content/types";
 import { site, type Locale } from "@/site";
@@ -109,21 +109,23 @@ export function Home({ locale }: { locale: Locale }) {
             days={days.map((day, i) => ({ ...day, heading: home.board.day(i + 1, cities[day.city].name) }))}
             cities={route.map((key) => ({ key, name: cities[key].name, nights: cities[key].nights }))}
           />
+          <p className="days__note">{home.board.note}</p>
         </Reveal>
       </section>
 
-      <section className="threads">
+      <section className="experiences">
         <div className="section__head">
-          <h2>{home.threads.title}</h2>
-          <p>{home.threads.lead}</p>
+          <h2>{home.experiences.title}</h2>
+          <p>{home.experiences.lead}</p>
         </div>
         <ul>
-          {home.threads.items.map((thread) => (
-            <li key={thread.kind}>
+          {home.experiences.items.map((item) => (
+            <li key={item.art}>
               <Reveal>
-                <ThreadArt kind={thread.kind} alt={thread.alt} />
-                <h3>{thread.name}</h3>
-                <p>{thread.body}</p>
+                <ExperienceArt kind={item.art} alt={item.alt} />
+                <p className="experiences__city">{cities[item.city].name}</p>
+                <h3>{item.name}</h3>
+                <p>{item.body}</p>
               </Reveal>
             </li>
           ))}

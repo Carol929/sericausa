@@ -779,6 +779,15 @@ button {
   overflow-x: clip;
 }
 
+.days__note {
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  padding: 0.9rem 1.5rem;
+  border-radius: 1.75rem;
+  background: var(--sandstone);
+  text-wrap: balance;
+  text-align: center;
+}
+
 .route {
   margin-top: clamp(2rem, 4vw, 3rem);
 }
@@ -1018,9 +1027,9 @@ button {
   }
 }
 
-/* The three threads of the trip */
+/* What the trip includes, one drawing each */
 
-.threads {
+.experiences {
   margin-inline: var(--inset);
   padding: clamp(4rem, 8vw, 7.5rem) calc(var(--gutter) - var(--inset));
   border-radius: var(--round);
@@ -1028,33 +1037,39 @@ button {
   color: var(--ivory);
 }
 
-.threads ul {
+.experiences ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3rem clamp(1.25rem, 2.6vw, 2.5rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2.5rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem);
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
   padding: 0;
   list-style: none;
 }
 
-.threads h3 {
-  margin-top: 1.6rem;
-  font-size: 1.75rem;
+.experiences h3 {
+  margin-top: 0.2rem;
+  font-size: 1.5rem;
 }
 
-.threads li p {
+.experiences li .experiences__city {
+  margin-top: 1.4rem;
+  color: var(--champagne);
+  font-size: 0.9375rem;
+}
+
+.experiences li p {
   margin-top: 0.5rem;
   color: rgb(248 245 239 / 0.86);
 }
 
-.thread-art {
+.art {
   display: block;
   width: 100%;
   border-radius: calc(var(--round) * 0.75);
   box-shadow: 0 1.75rem 3rem -1.25rem rgb(0 0 0 / 0.55);
 }
 
-.thread-art text {
+.art text {
   fill: var(--cinnabar);
   font-family: "Kaiti SC", KaiTi, STKaiti, "Noto Serif SC", serif;
   font-size: 34px;
@@ -1067,9 +1082,24 @@ button {
   transition: opacity 0.35s ease, transform 0.9s var(--ease);
 }
 
+/* The first face is already gone when the drawing comes to rest. It returns under the pointer. */
+.move--mask {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+.experiences li:hover .move--mask {
+  opacity: 1;
+  transform: none;
+}
+
 @media (max-width: 52rem) {
-  .threads ul {
-    grid-template-columns: minmax(0, 1fr);
+  .experiences ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experiences h3 {
+    font-size: 1.25rem;
   }
 }
 
@@ -1318,6 +1348,12 @@ button {
   margin-top: 0.6rem;
 }
 
+.itinerary .art {
+  width: min(100%, 15rem);
+  margin-top: 1.5rem;
+  box-shadow: 0 1.25rem 2rem -1rem rgb(48 37 34 / 0.45);
+}
+
 .itinerary-notes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1513,7 +1549,7 @@ button {
 
 .site-footer :focus-visible,
 .city--shanghai :focus-visible,
-.threads :focus-visible,
+.experiences :focus-visible,
 .closing :focus-visible {
   outline-color: #fff;
 }
@@ -1599,22 +1635,67 @@ button {
     transform: translateY(-1.75rem) scale(1.15);
   }
 
-  .threads [data-waiting] .move--place {
+  .experiences [data-waiting] .move--place {
     opacity: 0;
     transform: translateY(-18px);
   }
 
-  .threads [data-waiting] .move--sleeve {
+  .experiences [data-waiting] .move--sleeve {
     transform: scaleX(0.4);
   }
 
-  .threads [data-waiting] .move--lid {
+  .experiences [data-waiting] .move--lid {
     transform: translateY(-34px);
   }
 
-  .threads [data-waiting] .move--steam {
+  .experiences [data-waiting] .move--steam {
     opacity: 0;
     transform: translateY(24px);
+  }
+
+  .experiences [data-waiting] .move--hang {
+    transform: rotate(9deg);
+  }
+
+  .experiences [data-waiting] .move--lean {
+    transform: rotate(-7deg);
+  }
+
+  .experiences [data-waiting] .move--note {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  .experiences [data-waiting] .move--nod {
+    transform: translateY(26px);
+  }
+
+  .experiences [data-waiting] .move--mask {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The cord hangs from above the picture, so the sachet swings from there. */
+  .move--hang {
+    transform-origin: 200px -10px;
+    transition: transform 1.8s var(--ease) 0.2s;
+  }
+
+  .move--lean {
+    transform-origin: 200px 400px;
+    transition: transform 1.5s var(--ease) 0.2s;
+  }
+
+  .move--note {
+    transition: opacity 1.4s ease 0.9s, transform 1.6s var(--ease) 0.9s;
+  }
+
+  .move--mask {
+    transition-delay: 0.9s;
+  }
+
+  .experiences li:hover .move--mask {
+    transition-delay: 0s;
   }
 
   .move--sleeve {
