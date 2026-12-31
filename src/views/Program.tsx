@@ -3,6 +3,7 @@ import { ExperienceArt } from "@/components/ExperienceArt";
 import { RegisterButton } from "@/components/RegisterButton";
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/Scene";
+import { SmartLink } from "@/components/links";
 import { getContent } from "@/content";
 import type { City } from "@/content/types";
 import type { Locale } from "@/site";
@@ -18,9 +19,20 @@ export function Program({ locale }: { locale: Locale }) {
       <div className="page-head">
         <h1>{program.title}</h1>
         <p className="page-head__lead">{program.lead}</p>
+        <nav className="jump" aria-label={program.jump.label}>
+          <ul>
+            {program.jump.links.map((link) => (
+              <li key={link.href}>
+                <SmartLink href={link.href} locale={locale}>
+                  {link.label}
+                </SmartLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="notice">{program.draft}</p>
       </div>
-      <div className="itineraries">
+      <div className="itineraries" id="itinerary">
         {route.map((key) => {
           const city = cities[key];
           return (

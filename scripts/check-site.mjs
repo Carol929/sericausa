@@ -61,7 +61,7 @@ for (const [file, source] of html) {
 // Every Chinese character in a heading has to be in the cut-down title font.
 const inFont = new Set(readFileSync("src/fonts/noto-serif-sc-headings.txt", "utf8"));
 for (const [file, source] of html) {
-  const headings = [...source.matchAll(/<(h[1-3]|p class="intro__statement")[ >].*?<\/(?:h[1-3]|p)>/gs)].map(([text]) => text.replace(/<[^>]+>/g, "")).join("");
+  const headings = [...source.matchAll(/<(h[1-3])[ >].*?<\/h[1-3]>/gs)].map(([text]) => text.replace(/<[^>]+>/g, "")).join("");
   const missing = [...new Set(headings.match(/\p{Script=Han}/gu) ?? [])].filter((ch) => !inFont.has(ch));
   if (missing.length) problems.push(`${file}: title font lacks ${missing.join("")} (run art/subset-font.py)`);
 }

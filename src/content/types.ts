@@ -7,8 +7,21 @@ export type Block =
   | { steps: { title: string; body: string }[] }
   /** Short answers side by side with what they are about. */
   | { rows: { label: string; value: string }[] }
-  /** Two lists to compare. */
-  | { panels: { title: string; list: string[] }[] };
+  /** Cards side by side. */
+  | { panels: Panel[] }
+  | { price: Price };
+
+export type Panel = {
+  title: string;
+  /** A short label above the title. */
+  tag?: string;
+  /** A sum of money, set large. */
+  amount?: string;
+  rows?: { label: string; value: string }[];
+  list?: string[];
+};
+
+export type Price = { amount: string; unit: string; label: string; note: string };
 
 /** `group` starts a new group of sections and names it. */
 export type Section = { id: string; title: string; blocks: Block[]; group?: string };
@@ -86,7 +99,7 @@ export type Content = {
     kicker?: string;
     title: string[];
     lead: string;
-    intro: string;
+    price: Price;
     itineraryLink: string;
     facts: { label: string; value: string }[];
     board: {
@@ -102,10 +115,19 @@ export type Content = {
     experiences: {
       title: string;
       lead: string;
+      previous: string;
+      next: string;
       items: { art: Art; city: City; name: string; body: string; alt: string }[];
     };
     citiesTitle: string;
     why: { title: string; items: { title: string; body: string }[] };
+    money: {
+      title: string;
+      lead: string;
+      included: { title: string; list: string[]; not: string; more: string };
+      awards: { title: string; body: string; items: { amount: string; name: string }[]; note: string; more: string };
+    };
+    campus: { title: string; lead: string; items: { tag: string; title: string; body: string }[]; more: string };
     parents: { title: string; items: { title: string; body: string }[]; more: string };
     status: {
       title: string;
@@ -121,6 +143,8 @@ export type Content = {
     lead: string;
     draft: string;
     dayLabel: (n: number) => string;
+    /** Links to the parts of the page, and to the safety page. */
+    jump: { label: string; links: { label: string; href: string }[] };
     pace: Section;
     cost: Section;
     included: Section;

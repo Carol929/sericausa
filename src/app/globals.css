@@ -21,7 +21,7 @@
 
   --gutter: max(clamp(1.25rem, 5vw, 4.5rem), (100vw - 80rem) / 2);
   --inset: clamp(0.5rem, 1.1vw, 1rem);
-  --section: clamp(5rem, 11vw, 10rem);
+  --section: clamp(4.5rem, 8.5vw, 7.5rem);
   --round: clamp(1.75rem, 3.4vw, 3rem);
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -90,7 +90,6 @@ h3 {
 h1,
 h2,
 h3,
-.intro__statement,
 .answers dt,
 .route__city {
   font-synthesis: none;
@@ -552,11 +551,57 @@ button {
   line-height: 1.75;
 }
 
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+}
+
+.price__amount {
+  font-size: 1.0625rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.price__amount strong {
+  color: var(--cinnabar);
+  font-size: 2.875rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.price__about {
+  padding-left: 1.25rem;
+  border-left: 1px solid rgb(48 37 34 / 0.28);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.price__about span {
+  display: block;
+}
+
+.price__about span:first-child {
+  font-weight: 600;
+}
+
+/* On its own light ground, clear of the drawing behind it. */
+.hero .price {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.4rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 1.5rem;
+  background: rgb(248 245 239 / 0.82);
+  box-shadow: 0 10px 40px -22px rgb(48 37 34 / 0.45);
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.9rem;
+  margin-top: 1.6rem;
 }
 
 @media (max-width: 48rem) {
@@ -584,8 +629,25 @@ button {
     font-size: 1.0625rem;
   }
 
+  .hero .price {
+    flex-wrap: nowrap;
+    gap: 0.4rem 0.9rem;
+    margin-top: 1rem;
+    padding: 0.65rem 1.1rem;
+  }
+
+  .hero .price__amount strong {
+    font-size: 2rem;
+  }
+
+  .hero .price__about {
+    padding-left: 0.9rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
   .hero__actions {
-    margin-top: 1.35rem;
+    margin-top: 1.2rem;
   }
 
   .hero__actions .button {
@@ -597,37 +659,20 @@ button {
   }
 }
 
-/* Introduction */
+/* The facts, beside the end of the ribbon */
 
 .intro {
-  padding-block: clamp(6rem, 13vw, 12rem) clamp(5rem, 10vw, 9rem);
+  padding-block: clamp(4.5rem, 8vw, 7rem) 0;
 }
 
 .intro > div {
   margin-left: 27%;
 }
 
-.intro__statement {
-  max-width: 24em;
-  font-family: var(--title);
-  font-size: clamp(1.6rem, 1.05rem + 2vw, 2.75rem);
-  line-height: 1.32;
-  text-wrap: balance;
-}
-
-:lang(zh-CN) .intro__statement {
-  font-size: clamp(1.4rem, 1rem + 1.5vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.7;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
 .intro__facts {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .intro__facts dt {
@@ -647,53 +692,40 @@ button {
   }
 }
 
-/* Three cities, each sliding over the last */
+@media (max-width: 48rem) {
+  .intro {
+    padding-top: 7rem;
+  }
+}
+
+/* Three cities side by side */
 
 .cities {
-  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--inset);
+  margin: clamp(4rem, 7vw, 6rem) var(--inset) 0;
 }
 
 .city {
   view-timeline: --city block;
-  height: 200svh;
-}
-
-.city + .city {
-  position: relative;
-  margin-top: -100svh;
-}
-
-.city:last-child {
-  height: 100svh;
-}
-
-.city__panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  opacity: 0;
-  pointer-events: none;
 }
 
 .city__panel {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 34rem;
-  margin-inline: var(--inset);
+  position: relative;
+  height: clamp(38rem, 88svh, 50rem);
   border-radius: var(--round);
   overflow: hidden;
 }
 
 .city__text {
   position: relative;
-  padding: clamp(6.5rem, 17svh, 11rem) 0 0 calc(var(--gutter) - var(--inset));
+  padding: clamp(1.75rem, 3vw, 3rem) clamp(1.5rem, 2.4vw, 2.75rem) 0;
 }
 
 .city h3 {
   white-space: nowrap;
-  font-size: clamp(3.25rem, 1.6rem + 6vw, 7rem);
+  font-size: clamp(2.75rem, 1.6rem + 2.4vw, 4.5rem);
   line-height: 1;
 }
 
@@ -706,33 +738,43 @@ button {
 }
 
 .city__nights {
-  margin-top: 1rem;
-  font-size: 1.25rem;
+  margin-top: 0.8rem;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 
 .city__nights + p {
   max-width: 27rem;
-  margin-top: 0.9rem;
-  font-size: 1.125rem;
+  margin-top: 0.5rem;
 }
 
 .city ul {
-  margin-top: 1.4rem;
+  margin-top: 1rem;
   padding: 0;
   list-style: none;
-  font-size: 0.9875rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .city li {
   width: fit-content;
-  padding: 0.4rem 1rem;
+  padding: 0.3rem 0.9rem;
   border-radius: 1.5rem;
   background: rgb(255 253 248 / 0.45);
 }
 
 .city li + li {
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 60rem) {
+  .cities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .city__panel {
+    height: 36rem;
+  }
 }
 
 .city--shanghai {
@@ -753,26 +795,6 @@ button {
 
 .city--chengdu .city__nights {
   color: var(--cinnabar);
-}
-
-@media (max-width: 48rem) {
-  .city__text {
-    padding: 6.25rem calc(var(--gutter) - var(--inset)) 0;
-  }
-
-  .city__nights {
-    margin-top: 0.6rem;
-  }
-
-  .city__nights + p {
-    margin-top: 0.5rem;
-    font-size: 1.0625rem;
-  }
-
-  .city ul {
-    margin-top: 0.9rem;
-    font-size: 0.9375rem;
-  }
 }
 
 /* Fourteen days along the ribbon */
@@ -962,14 +984,14 @@ button {
   }
 }
 
-.route__buttons {
+.round-buttons {
   display: flex;
   align-items: center;
   gap: 0.6rem;
   margin-top: 1.25rem;
 }
 
-.route__buttons button {
+.round-buttons button {
   display: grid;
   place-items: center;
   width: 3.25rem;
@@ -982,21 +1004,21 @@ button {
   transition: background-color 0.25s ease, color 0.25s ease, scale 0.16s var(--ease);
 }
 
-.route__buttons button:hover:enabled {
+.round-buttons button:hover:enabled {
   background: var(--cinnabar);
   color: #fff;
 }
 
-.route__buttons button:active:enabled {
+.round-buttons button:active:enabled {
   scale: 0.95;
 }
 
-.route__buttons button:disabled {
+.round-buttons button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-.route__buttons p {
+.round-buttons p {
   margin-left: 0.6rem;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -1060,7 +1082,7 @@ button {
 /* Why Serica */
 
 .why {
-  padding-block: var(--section) 0;
+  padding-block: clamp(4.5rem, 8vw, 7rem) 0;
 }
 
 .why ul {
@@ -1097,19 +1119,57 @@ button {
 
 .experiences {
   margin-inline: var(--inset);
-  padding: clamp(4rem, 8vw, 7.5rem) calc(var(--gutter) - var(--inset));
+  padding: clamp(3.5rem, 6vw, 5.5rem) calc(var(--gutter) - var(--inset));
   border-radius: var(--round);
   background: var(--green);
   color: var(--ivory);
 }
 
-.experiences ul {
+.rail {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* The row runs to both edges of the panel. The padding below leaves room for the shadows. */
+.rail__strip {
+  --edge: calc(var(--gutter) - var(--inset));
+  margin-inline: calc(var(--edge) * -1);
+  padding: 1rem var(--edge) 2.5rem;
+  overflow-x: auto;
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.rail__strip::-webkit-scrollbar {
+  display: none;
+}
+
+.rail__strip:focus-visible {
+  outline-offset: -6px;
+  border-radius: var(--round);
+}
+
+.rail ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 3rem);
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(15rem, 27vw, 21rem);
+  gap: clamp(1rem, 2.4vw, 2.25rem);
+  width: max-content;
   padding: 0;
   list-style: none;
+}
+
+.rail li {
+  scroll-snap-align: start;
+}
+
+.rail .round-buttons {
+  margin-top: 0;
+}
+
+.rail .round-buttons button {
+  background: rgb(248 245 239 / 0.14);
 }
 
 .experiences h3 {
@@ -1159,18 +1219,145 @@ button {
   transform: none;
 }
 
-@media (max-width: 52rem) {
-  .experiences ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* What it costs, and what can come back */
+
+.money__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.money__cards > div {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3.4vw, 3.25rem);
+  border-radius: var(--round);
+  background: var(--sandstone);
+}
+
+.money__cards > .money__awards {
+  background: var(--indigo);
+  color: var(--ivory);
+}
+
+.money .price__amount strong {
+  font-size: clamp(3.25rem, 2.2rem + 2.6vw, 4.75rem);
+}
+
+@media (max-width: 40rem) {
+  .money .price {
+    display: block;
   }
 
-  .experiences h3 {
-    font-size: 1.25rem;
+  .money .price__about {
+    margin-top: 0.9rem;
+    padding-left: 0;
+    border-left: 0;
   }
+}
 
-  /* An odd one out takes the whole row. */
-  .experiences li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+.money__price h3 {
+  margin-top: 2.25rem;
+  font-size: 1.25rem;
+}
+
+.money__price ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0 2rem;
+  margin-top: 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.money__price li {
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+.money__price ul + p {
+  margin-top: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.money__cards .button {
+  align-self: start;
+  margin-top: auto;
+}
+
+.money__cards p:has(+ .button) {
+  margin-bottom: 2rem;
+}
+
+.money__awards h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+
+.money__awards h3 + p {
+  margin-top: 0.75rem;
+}
+
+.money__awards dl {
+  margin-block: 1.75rem 1.5rem;
+}
+
+.money__awards dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid rgb(248 245 239 / 0.2);
+}
+
+.money__awards dd {
+  color: #e2c793;
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Universities and the certificate */
+
+.campus {
+  margin-inline: var(--inset);
+  padding: clamp(3.5rem, 6vw, 5.5rem) calc(var(--gutter) - var(--inset));
+  border-radius: var(--round);
+  background: linear-gradient(#e4e9de, #eef0e6);
+}
+
+.campus > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  margin-block: clamp(2rem, 4vw, 3.5rem) 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.campus li {
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
+  border-radius: calc(var(--round) * 0.75);
+  background: rgb(255 253 248 / 0.78);
+}
+
+.campus li p:first-child {
+  color: var(--green);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.campus li h3 {
+  margin-block: 0.35rem 0.75rem;
+}
+
+@media (max-width: 60rem) {
+  .money__cards,
+  .campus > ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1216,11 +1403,26 @@ button {
   margin-top: 2.25rem;
 }
 
+@media (min-width: 52.01rem) {
+  .answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .answers > div,
+  .answers > div:first-child {
+    padding-block: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 0;
+  }
+}
+
 /* Where the plan stands */
 
 .status {
   margin-inline: var(--inset);
-  padding: clamp(4rem, 8vw, 7rem) calc(var(--gutter) - var(--inset));
+  padding: clamp(3.5rem, 6vw, 5.5rem) calc(var(--gutter) - var(--inset));
   border-radius: var(--round);
   background: var(--sandstone);
 }
@@ -1243,8 +1445,8 @@ button {
 }
 
 .status dl > div {
-  margin-top: 1.15rem;
-  padding-top: 1.15rem;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--rule);
 }
 
@@ -1258,7 +1460,7 @@ button {
 .closing {
   position: relative;
   margin: var(--inset);
-  padding: clamp(5rem, 12vw, 10rem) var(--gutter);
+  padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter);
   border-radius: var(--round);
   overflow: hidden;
   background-color: var(--cinnabar);
@@ -1336,6 +1538,33 @@ button {
   max-width: 42rem;
   margin-top: 1.5rem;
   font-size: 1.25rem;
+}
+
+.jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.jump a {
+  display: block;
+  padding: 0.6rem 1.25rem;
+  border-radius: 99rem;
+  background: rgb(255 253 248 / 0.8);
+  box-shadow: inset 0 0 0 1px rgb(48 37 34 / 0.16);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.jump a:hover {
+  background: var(--cinnabar);
+  color: #fff;
 }
 
 .notice {
@@ -1621,8 +1850,35 @@ section + .prose__group {
   font-size: 1.25rem;
 }
 
+.panels__tag {
+  margin-bottom: 0.2rem;
+  color: var(--cinnabar);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.panels__amount {
+  margin-bottom: 0.9rem;
+  color: var(--cinnabar);
+  font-size: 2.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.panels .rows > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr);
+  padding-block: 0.8rem;
+}
+
+.panels .rows > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 @media (max-width: 40rem) {
   .rows > div,
+  .panels .rows > div,
   .panels {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1738,6 +1994,7 @@ section + .prose__group {
 .site-footer :focus-visible,
 .city--shanghai :focus-visible,
 .experiences :focus-visible,
+.money__awards :focus-visible,
 .closing :focus-visible {
   outline-color: #fff;
 }
@@ -1798,12 +2055,17 @@ section + .prose__group {
 
   .hero__kicker,
   .hero__lead,
+  .hero .price,
   .hero__actions {
     animation: settle 1.1s var(--ease) 0.5s backwards;
   }
 
+  .hero .price {
+    animation-delay: 0.58s;
+  }
+
   .hero__actions {
-    animation-delay: 0.62s;
+    animation-delay: 0.68s;
   }
 
   @keyframes rise {
@@ -1962,7 +2224,29 @@ section + .prose__group {
       }
     }
 
-    /* Cities: far layers arrive late, near layers early; the panel sinks back when it is covered. */
+    /* Cities: the three panels rise one after another, far layers late and near layers early. */
+    @media (min-width: 60.01rem) {
+      .city__panel {
+        animation: lift linear both;
+        animation-timeline: --city;
+        animation-range: entry 0% entry 100%;
+      }
+
+      .city + .city .city__panel {
+        --rise: 7rem;
+      }
+
+      .city + .city + .city .city__panel {
+        --rise: 14rem;
+      }
+    }
+
+    @keyframes lift {
+      from {
+        transform: translateY(var(--rise, 0rem));
+      }
+    }
+
     .city .scene__layer {
       animation: arrive linear both;
       animation-timeline: --city;
@@ -1995,13 +2279,7 @@ section + .prose__group {
     .city__text > * {
       animation: surface linear both;
       animation-timeline: --city;
-      animation-range: entry 45% entry 96%;
-    }
-
-    .city:not(:last-child) .city__panel {
-      animation: recede linear both;
-      animation-timeline: --city;
-      animation-range: contain 0% contain 100%;
+      animation-range: entry 20% entry 75%;
     }
 
     @keyframes arrive {
@@ -2013,25 +2291,7 @@ section + .prose__group {
     @keyframes surface {
       from {
         opacity: 0;
-        transform: translateY(5rem);
-      }
-    }
-
-    .city:not(:last-child) .city__panel::after {
-      animation: dim linear both;
-      animation-timeline: --city;
-      animation-range: contain 0% contain 100%;
-    }
-
-    @keyframes recede {
-      to {
-        transform: scale(0.93);
-      }
-    }
-
-    @keyframes dim {
-      to {
-        opacity: 0.45;
+        transform: translateY(3rem);
       }
     }
 

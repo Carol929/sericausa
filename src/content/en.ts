@@ -144,9 +144,9 @@ export const en: Content = {
       city: "hangzhou",
       title: "High-speed rail to Hangzhou",
       kinds: ["science", "city"],
-      body: "Ride China’s high-speed rail. Find your way around a huge station, hear how the network was built, and be in Hangzhou in about an hour. In the afternoon we plan to visit the board games museum at the Hangzhou Go and chess center, where the Asian Games held its Go, Chinese chess and chess events.",
+      body: "Find your way around a huge station, hear how China built its high-speed network, and be in Hangzhou in about an hour. In the afternoon we plan to visit the board games museum at the Hangzhou Go and chess center, where the Asian Games held its Go, Chinese chess and chess events.",
       plan: [
-        { time: "Morning", what: "A ride on China’s high-speed rail. See how a huge station works, board a train on a line designed for 350 km/h (217 mph), and hear on the way how the network was built and how it changed the way people live and travel. It takes about an hour." },
+        { time: "Morning", what: "See how a huge station works, then take a high-speed train to Hangzhou. On the way, hear how the network was built and how it changed the way people live and travel. It takes about an hour." },
         { time: "Afternoon", what: "We plan to visit the board games museum at the Hangzhou Go and chess center, where the Hangzhou Asian Games held its Go, Chinese chess and chess events." },
         { time: "Evening", what: "Free time." },
       ],
@@ -267,15 +267,13 @@ export const en: Content = {
       "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and young people aged 16 and up. Make a scented sachet, try the pipa, see Sichuan opera and spend a day with giant pandas.",
     title: ["See China", "through its students"],
     lead: "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and other young people aged 16 and up.",
-    intro:
-      "Make a scented sachet and try the pipa in Shanghai. Drink green tea near West Lake in Hangzhou. Watch masks change in a blink at the Sichuan opera, and spend a day with giant pandas in Chengdu.",
-    itineraryLink: "See all 14 days",
+    price: { amount: "$2,399", unit: "/ person", label: "Spring 2027", note: "International flights extra" },
+    itineraryLink: "Days and price",
     facts: [
+      { label: "Length", value: "14 days, 13 nights" },
       { label: "When", value: "Early April or early May 2027" },
       { label: "Group", value: "About 30 people" },
-      { label: "Ages", value: "16 and up" },
-      { label: "First-group price", value: "$2,399, plus international flights" },
-      { label: "Scholarships", value: "Up to 20% back" },
+      { label: "Who it’s for", value: "US college students and other eligible young people, 16 and up" },
     ],
     why: {
       title: "Why Serica",
@@ -294,7 +292,7 @@ export const en: Content = {
         },
         {
           title: "Organized with care",
-          body: "Two leaders travel with the group, families get a briefing before departure, and we plan insurance and emergency support for the stay in China.",
+          body: "One leader from the US and one from China stay with the group in China. We plan to insure every participant there, and families get a briefing before departure.",
         },
       ],
     },
@@ -309,7 +307,9 @@ export const en: Content = {
     },
     experiences: {
       title: "Things you’ll get to try",
-      lead: "Many of these are hands-on. They’re the plan so far, and the final itinerary will confirm them.",
+      lead: "Many of these are hands-on. They’re the plan so far, and the final itinerary will be confirmed after you sign up.",
+      previous: "Scroll left",
+      next: "Scroll right",
       items: [
         {
           art: "sachet",
@@ -377,12 +377,62 @@ export const en: Content = {
       ],
     },
     citiesTitle: "Three cities in 14 days",
+    money: {
+      title: "Price and creator scholarships",
+      lead: "This is what we plan to cover. We’ll publish the final list and the refund terms in writing before applications open.",
+      included: {
+        title: "Planned to be included",
+        list: [
+          "13 nights in shared hotel rooms",
+          "Meals in the itinerary",
+          "High-speed train, flight and airport transfers in China",
+          "Classes, tickets and workshops",
+          "Medical and accident insurance in China",
+          "Two leaders and help before you go",
+        ],
+        not: "Not included: international flights, your passport and any visa costs, personal spending and phone roaming.",
+        more: "See what the price covers",
+      },
+      awards: {
+        title: "Serica creator scholarships",
+        body: "Film the exchange as you see it. There are eight scholarships for making videos, and each gives back 10% of the price.",
+        items: [
+          { amount: "$239.90", name: "Exchange vlog, 5 available" },
+          { amount: "$239.90", name: "Most-watched videos, 3 available" },
+          { amount: "$479.80", name: "Most you can get, with one of each" },
+        ],
+        note: "Conditions apply, and not everyone will get one.",
+        more: "Read the rules",
+      },
+    },
+    campus: {
+      title: "Time on campus, and a certificate",
+      lead: "Universities in China host or plan to receive the group. They’ll confirm the dates and activities.",
+      items: [
+        {
+          tag: "Shanghai, host university",
+          title: hosts.shanghai?.en ?? "A university in Shanghai",
+          body: "Take classes with Chinese students, visit the fragrance and cosmetics department, and try hanfu, calligraphy and the pipa.",
+        },
+        {
+          tag: "Chengdu, planned visit",
+          title: hosts.chengdu?.en ?? "A university in Chengdu",
+          body: "See the campus and its museum, get to know common herbs, and talk with students about Chinese medicine.",
+        },
+        {
+          tag: "When you finish",
+          title: "University certificate",
+          body: `Participants who complete the program receive a certificate from ${shanghaiHost}. It shows that you took part. It isn’t a degree or college credit.`,
+        },
+      ],
+      more: "About our hosts",
+    },
     parents: {
       title: "For parents",
       items: [
         {
           title: "Two leaders for the whole trip",
-          body: "One leader from the US and one from China stay with the group from arrival in Shanghai until departure from Chengdu.",
+          body: "One leader from the US and one from China stay with the group from arrival in Shanghai until the program in China ends. They look after daily life, activities and safety.",
         },
         {
           title: "Insurance in China",
@@ -390,7 +440,7 @@ export const en: Content = {
         },
         {
           title: "Participants aged 16 and 17",
-          body: "A parent or guardian must agree in writing. Under-18s will room separately from adults, and won’t go out without a leader or an accompanying teacher.",
+          body: "A parent or guardian must agree in writing. Under-18s will room separately from adults, and go out only with a leader or an accompanying teacher. We’ll give parents the guardianship plan in writing before applications open.",
         },
         {
           title: "The US travel advisory",
@@ -404,30 +454,22 @@ export const en: Content = {
       lead: "Spring 2027 is still being prepared. We’ll update this list as things are confirmed.",
       groups: [
         {
-          title: "The plan so far",
+          title: "Being arranged",
           rows: [
-            { label: "Route", value: "Shanghai, Hangzhou and Chengdu, 14 days and 13 nights" },
-            { label: "Group", value: "About 30 people, aged 16 and up" },
-            { label: "First-group price", value: "$2,399 per person, plus international flights" },
-            { label: "Scholarships", value: "Eight, each giving back 10% of the price. [See the rules](/program#scholarship)" },
-            ...(hosts.shanghai ? [{ label: "Shanghai host", value: hosts.shanghai.en }] : []),
-            ...(hosts.chengdu ? [{ label: "Chengdu university", value: hosts.chengdu.en }] : []),
+            { label: "Campus activities", value: "Dates and classes with the host universities" },
+            ...(hosts.hangzhou ? [] : [{ label: "Hangzhou campus visit", value: "We’ll name the university once the visit is confirmed" }]),
+            { label: "Museums and workshops", value: "Bookings and times" },
+            { label: "Hotels and travel", value: "Hotels, trains, flights and city transport in China" },
+            { label: "Participants under 18", value: "Who the accompanying guardians are and what they do" },
           ],
         },
         {
-          title: "Still open",
+          title: "To be announced",
           rows: [
             { label: "Dates", value: "Early April or early May 2027, to be agreed with the host universities" },
-            { label: "Full price list and refund terms", value: "To be published before applications open" },
-            ...(hosts.shanghai && hosts.hangzhou
-              ? []
-              : [
-                  {
-                    label: hosts.shanghai ? "Hangzhou campus visit" : "Host universities",
-                    value: hosts.shanghai ? "We’ll name the university once the visit is confirmed" : "We’ll name each university once it’s confirmed",
-                  },
-                ]),
-            { label: "Invitation letters", value: "Our hosts in China apply for these through [YES](/yes-visa)" },
+            { label: "Full price list and refund terms", value: "Published before applications open" },
+            { label: "When applications open", value: "We’ll email everyone who has registered" },
+            { label: "Invitation letters", value: "Our hosts in China apply for these through [YES](/yes-visa), and approval isn’t guaranteed" },
           ],
         },
       ],
@@ -449,12 +491,23 @@ export const en: Content = {
     draft:
       "This is a draft. The final itinerary will be confirmed after you sign up, and you’ll get it in writing before departure. We’re still agreeing dates and visits with our hosts, so the order or a particular visit may change.",
     dayLabel: (n) => `Day ${n}`,
+    jump: {
+      label: "On this page",
+      links: [
+        { label: "14 days", href: "/program#itinerary" },
+        { label: "Pace, rooms and meals", href: "/program#pace" },
+        { label: "What the price covers", href: "/program#included" },
+        { label: "Creator scholarships", href: "/program#scholarship" },
+        { label: "Safety", href: "/safety" },
+      ],
+    },
     pace: {
       id: "pace",
       title: "How the days are paced",
       blocks: [
         {
           list: [
+            "The 14 days and 13 nights are the time in China. Flights from the US to Shanghai usually land the next day, so allow for travel time when you ask for time off. We’ll confirm it once the flights are set.",
             "Each day is planned around no more than two main blocks of activity, with time to rest. Most evenings are free. Under-18s go out only with a leader or an accompanying teacher.",
             "No required shopping stops.",
             "The plan is to stay near the host university for the first four nights in Shanghai and in the city center for the last two, then near West Lake in Hangzhou and in the center of Chengdu.",
@@ -472,8 +525,8 @@ export const en: Content = {
         {
           rows: [
             {
-              label: "First-group price",
-              value: "$2,399 per person, for the spring 2027 group.",
+              label: "Price",
+              value: "$2,399 per person for spring 2027. International flights aren’t included.",
             },
             {
               label: "International flights",
@@ -489,18 +542,18 @@ export const en: Content = {
       id: "included",
       title: "What the price covers",
       blocks: [
-        "This is what we plan to cover with the first-group price of $2,399. We’ll publish the final list and the refund terms in writing before applications open.",
+        { price: { amount: "$2,399", unit: "/ person", label: "Spring 2027", note: "International flights extra" } },
         {
           panels: [
             {
-              title: "Included",
-              list: [
-                "Hotels: 13 nights in shared rooms, with 6 in Shanghai, 3 in Hangzhou and 4 in Chengdu.",
-                "Meals: the ones in the itinerary, with a welcome dinner and a farewell dinner.",
-                "Travel inside China: airport transfers, group travel in each city, the high-speed train to Hangzhou and the flight to Chengdu.",
-                "Activities: planned classes, tickets and workshops, such as the panda day, Sichuan opera and mahjong.",
-                "Insurance: accidents, medical care and emergency evacuation while in China.",
-                "Support: two leaders, a briefing before you go, help with your visa documents and a certificate.",
+              title: "Planned to be included",
+              rows: [
+                { label: "Hotels", value: "13 nights in shared rooms, with 6 in Shanghai, 3 in Hangzhou and 4 in Chengdu" },
+                { label: "Meals", value: "The ones in the itinerary, with a welcome dinner and a farewell dinner" },
+                { label: "Travel in China", value: "The high-speed train to Hangzhou, the flight to Chengdu, group travel in each city and airport transfers" },
+                { label: "Activities", value: "Planned classes, visits, tickets and workshops, such as the panda day, Sichuan opera and mahjong" },
+                { label: "Insurance", value: "Planned cover for accidents, medical care and emergency evacuation while in China" },
+                { label: "Support", value: "Two leaders, a briefing before you go, help with your visa documents and a certificate" },
               ],
             },
             {
@@ -514,17 +567,20 @@ export const en: Content = {
             },
           ],
         },
+        "The participation agreement will set out exactly what’s covered, and we’ll publish it before applications open. It will also say which meals are included each day, the baggage allowance on the flight inside China, what a single room costs, when payments and any deposit are due, and the minimum group size.",
       ],
     },
     scholarship: {
       id: "scholarship",
-      title: "Film your trip, get money back",
+      title: "Creator scholarships: film the exchange as you see it",
       blocks: [
-        "We’re offering our first group eight scholarships. Each one gives you back 10% of the price, about $240. You can get one of each kind, for up to 20% back. We pay it within a month after the program ends.",
+        "We’re offering eight creator scholarships for spring 2027. Each one gives you back 10% of the price, which is $239.90. They reward making videos, and they aren’t based on grades or financial need. You can get one of each kind, for up to $479.80 back, and we pay it within 30 days after the program ends. Conditions apply, and not everyone will get one.",
         {
           panels: [
             {
-              title: "Travel vlog: 5 scholarships",
+              tag: "5 available",
+              title: "Exchange vlog",
+              amount: "$239.90",
               list: [
                 "For the first five participants to pay.",
                 "Film a vlog about the exchange during the trip, and post it on your own TikTok or Instagram.",
@@ -532,7 +588,9 @@ export const en: Content = {
               ],
             },
             {
-              title: "Most-watched videos: 3 scholarships",
+              tag: "3 available",
+              title: "Most-watched videos",
+              amount: "$239.90",
               list: [
                 "Open to everyone in the group.",
                 "We count the views 15 days after the program ends. Every trip video you’ve posted by then counts, so you can also post after you get home.",
@@ -541,8 +599,10 @@ export const en: Content = {
             },
           ],
         },
-        "TikTok and Instagram are usually blocked on local networks in mainland China, so you’ll need [roaming](/safety#phones) to post while you’re there. You can also wait and post from home.",
-        "The US Federal Trade Commission expects you to say clearly in the video that Serica is giving you money back, or might. Participants under 18 need a parent’s or guardian’s written consent. The filming rules will be in the participation agreement.",
+        "Tell it honestly, in your own way. You don’t have to say anything positive to qualify. The US Federal Trade Commission expects you to say clearly in the video that Serica is giving you money back, or might.",
+        "Ask people before you film them, and don’t share your live location. Participants under 18 need a parent’s or guardian’s written consent to film, to post and to let us use the video.",
+        "TikTok, Instagram and similar apps may not work on local networks in mainland China. Check whether [roaming](/safety#phones) works for you, or post when you’re back in the US.",
+        "Before applications open we’ll publish the detailed rules: how we decide who paid first, what happens if someone drops out, how views are checked, how ties are settled, how long videos stay up and how we may use them.",
       ],
     },
   },
@@ -561,7 +621,7 @@ export const en: Content = {
           blocks: [
             "YES stands for Young Envoys Scholarship. It grew out of an invitation China made in November 2023 for 50,000 young Americans to visit on exchange and study programs. It now also welcomes young people from Europe and Australia. In September 2026 China announced a further invitation, to 100,000 young Americans over the next five years.",
             "The China Education Association for International Exchange (CEAIE) runs YES, with support from the Chinese government.",
-            "“Scholarship” is part of the name. It doesn’t mean that each participant is given scholarship money. We’re applying to YES for invitation letters only. Serica’s own first-group scholarships are separate, and you can [read the rules here](/program#scholarship).",
+            "“Scholarship” is part of the name. It doesn’t mean that each participant is given scholarship money. We’re applying to YES for invitation letters only. Serica’s own creator scholarships are separate, and you can [read the rules here](/program#scholarship).",
           ],
         },
         {
@@ -581,7 +641,7 @@ export const en: Content = {
                 "You’re 16 or older. Applicants aged 16 and 17 need written consent from a parent or guardian.",
                 "You’re a citizen of the United States, a European country or Australia.",
                 "YES generally accepts people aged 13 to 45. If you’re over 45, write to us first, because you may not be able to get an invitation letter.",
-                "YES requires an accompanying guardian for participants under 18. We’ll explain who that will be, in writing, before you apply. [Parents don’t travel with the group](/faq#parents).",
+                "YES requires an accompanying guardian for participants under 18. We’re still working out that plan, and we’ll give parents the details and the consent forms in writing before applications open. [Parents don’t travel with the group](/faq#parents).",
               ],
             },
             "Chinese citizens can’t take part through YES, even if they study in the US. If you hold more than one nationality or aren’t sure where you stand, [write to us](/contact) before you apply.",
@@ -614,16 +674,20 @@ export const en: Content = {
                   body: "Fill in the form. We’ll send you the dates, the price and an invitation to the information session.",
                 },
                 {
-                  title: "Apply and confirm your place",
-                  body: "We’ll publish the itinerary, the price and the participation agreement before applications open, so you can read them before you decide. If you’re accepted, you sign the agreement, and payments follow its schedule.",
+                  title: "Information session and application",
+                  body: "Come to the [information session](/contact#session), read the itinerary, the price and the participation agreement, and then decide whether to apply.",
                 },
                 {
-                  title: "Invitation letter",
-                  body: "Our host university in China applies for your YES invitation letter.",
+                  title: "We review your application",
+                  body: "We check it against the requirements and write to you with the result.",
                 },
                 {
-                  title: "Visa",
-                  body: "If you need a visa, you apply for it with the letter. We help with the paperwork.",
+                  title: "Sign the agreement and pay",
+                  body: "Sign once you’ve read it and are happy with it. If you’re under 18, read it with a parent or guardian. Payments follow the schedule in the agreement.",
+                },
+                {
+                  title: "Invitation letter and visa",
+                  body: "Our host university in China applies for your YES invitation letter, and CEAIE decides. If you need a visa, you apply for it with the letter, and we help with the paperwork.",
                 },
                 {
                   title: "Briefing and departure",
@@ -665,7 +729,7 @@ export const en: Content = {
           blocks: [
             {
               list: [
-                "One leader from the US and one from China stay with the group from arrival in Shanghai until departure from Chengdu.",
+                "One leader from the US and one from China stay with the group from arrival in Shanghai until the program in China ends. They look after daily life, activities and safety.",
                 "The whole group plans to take the same flights. The program ends when everyone is back in the US.",
                 "Leaders will pass a background check and complete training before departure.",
                 "Leaders will take a roll call every day.",
@@ -680,7 +744,7 @@ export const en: Content = {
           blocks: [
             "Participants aged 16 and 17 need written consent from a parent or guardian. They will room separately from adults, and rooms are assigned by gender.",
             "Participants under 18 may not go out on their own in China. In free time, a leader or an accompanying teacher goes with them.",
-            "YES requires an accompanying guardian for participants under 18. We’ll explain who that will be, in writing, before you apply. [Parents don’t travel with the group](/faq#parents).",
+            "YES requires an accompanying guardian for participants under 18. We’re still working out that plan: who the guardians are, what they’re responsible for, how many participants each one looks after, and who is with them on the international flights. We’ll give parents the details and the consent forms in writing before applications open. [Parents don’t travel with the group](/faq#parents).",
           ],
         },
         {
@@ -698,8 +762,8 @@ export const en: Content = {
             {
               steps: [
                 {
-                  title: "A leader stays with the participant",
-                  body: "The other leader looks after the rest of the group.",
+                  title: "The leaders step in",
+                  body: "They see what the participant needs, make sure someone stays with them, and arrange care for them and activities for the rest of the group.",
                 },
                 {
                   title: "We get help",
@@ -721,7 +785,7 @@ export const en: Content = {
           id: "phones",
           title: "Phones and internet",
           blocks: [
-            "Many apps that Americans use every day, including Google, Instagram and WhatsApp, are blocked on ordinary Chinese networks. Ask your phone company how your plan works in China. Set up WeChat before you leave, so that your family and the leaders can reach you.",
+            "Many apps that Americans use every day, including Google, Instagram and WhatsApp, may not work on local networks in mainland China. Ask your phone company how your plan works in China. Set up WeChat before you leave, so that your family and the leaders can reach you.",
           ],
         },
         {
@@ -784,22 +848,22 @@ export const en: Content = {
           id: "cost",
           title: "How much does it cost?",
           blocks: [
-            "$2,399 per person for our first group, in spring 2027.",
-            "The price is planned to include hotels, meals in the itinerary, group travel inside China, planned tickets and activities, and insurance for the stay in China. International flights, personal spending, and passport or visa costs are extra. See [what the price covers](/program#included).",
+            "$2,399 per person for spring 2027. International flights aren’t included.",
+            "The price is planned to include hotels, meals in the itinerary, group travel inside China, planned tickets and activities, and insurance for the stay in China. Personal spending, and passport or visa costs, are extra. See [what the price covers](/program#included).",
           ],
         },
         {
           id: "scholarship",
           title: "Are there scholarships?",
           blocks: [
-            "Yes. For our first group, in spring 2027, there are eight. Each one gives you back 10% of the price, about $240:",
+            "Yes. For spring 2027 we’re offering eight creator scholarships. Each one gives you back 10% of the price, which is $239.90:",
             {
               list: [
-                "Five go to the first five participants to pay, who film a vlog during the trip and post it on their own TikTok or Instagram.",
-                "Three go to the participants whose trip videos have the most views 15 days after the program ends. Videos you post after you get home count too.",
+                "Exchange vlog: five go to the first five participants to pay, who film a vlog during the trip and post it on their own TikTok or Instagram.",
+                "Most-watched videos: three go to the participants whose trip videos have the most views 15 days after the program ends. Videos you post after you get home count too.",
               ],
             },
-            "You can get one of each, for up to 20% back, paid within a month after the program ends. [Read the full rules](/program#scholarship).",
+            "You can get one of each, for up to $479.80 back, paid within 30 days after the program ends. They reward making videos, and they aren’t based on grades or financial need. [Read the full rules](/program#scholarship).",
             "The money comes from Serica, not from YES. “Scholarship” is part of the YES program’s name, and it doesn’t mean that each participant is given money.",
           ],
         },
@@ -807,7 +871,7 @@ export const en: Content = {
           id: "dates",
           title: "When does it start?",
           blocks: [
-            "Early April or early May 2027. The exact dates depend on our host universities. [Register interest](form) and we’ll write to you when they’re set.",
+            "Early April or early May 2027. The exact dates depend on our host universities. The 14 days are the time in China, so allow extra for the flights. [Register interest](form) and we’ll write to you when they’re set.",
           ],
         },
         {
@@ -854,7 +918,7 @@ export const en: Content = {
           id: "phone",
           title: "Will my phone work?",
           blocks: [
-            "Usually yes, if your plan includes roaming in China, but many US apps are blocked on local networks. See [Phones and internet](/safety#phones).",
+            "Usually yes, if your plan includes roaming in China, but many US apps may not work on local networks. See [Phones and internet](/safety#phones).",
           ],
         },
         {
@@ -866,16 +930,16 @@ export const en: Content = {
         },
         {
           id: "stay",
-          title: "Can I stay in China after the program?",
+          title: "Can I stay longer instead of flying home with the group?",
           blocks: [
-            "No. The program is planned as a round trip, and everyone flies back to the US with the group. The program ends when the group is back in the US.",
+            "No. The program is planned as a round trip, and everyone flies back to the US with the group. You can’t leave partway through or change your return flight.",
           ],
         },
         {
           id: "certificate",
           title: "Do I get a certificate?",
           blocks: [
-            `Yes. Participants who complete the program receive a certificate from ${shanghaiHost} at the closing ceremony. It isn’t college credit.`,
+            `Yes. Participants who complete the program receive a certificate from ${shanghaiHost} at the closing ceremony. It isn’t a degree or college credit.`,
           ],
         },
         {
@@ -899,19 +963,57 @@ export const en: Content = {
           id: "what-we-do",
           title: "What we do",
           blocks: [
-            "We run the American side of the exchange. We hold information sessions, select participants, prepare them and their families, and send a US leader with the group. Our hosts in China arrange the classes, campus visits and local activities.",
+            {
+              panels: [
+                {
+                  tag: "In the US",
+                  title: "The Serica team",
+                  list: [
+                    "Plans the program, holds information sessions and selects participants",
+                    "Prepares participants and their families, and helps with visa documents",
+                    "Sends a US leader with the group and keeps in touch with parents",
+                  ],
+                },
+                {
+                  tag: "In China",
+                  title: "Our host universities",
+                  list: [
+                    "Run the classes, campus visits and time with Chinese students",
+                    "Apply for the YES invitation letters",
+                    "Issue the certificate at the end",
+                  ],
+                },
+              ],
+            },
+            "Participants and parents will get the leaders’ names and emergency numbers before departure.",
           ],
         },
         {
           id: "hosts",
           title: "Our hosts in China",
           blocks: [
-            `${hosts.shanghai?.en ?? "A university in Shanghai"} ${hosts.shanghai ? "hosts" : "is expected to host"} the Shanghai part of the program. The plan includes classes and cultural activities with its students.`,
+            {
+              panels: [
+                {
+                  tag: "Shanghai, host university",
+                  title: hosts.shanghai?.en ?? "A university in Shanghai",
+                  list: [
+                    "A look around campus, with Chinese and calligraphy lessons",
+                    "Perfume, AI scent design and sachet making",
+                    "Hanfu, Go and chess, the pipa and student clubs",
+                  ],
+                },
+                {
+                  tag: "Chengdu, planned visit",
+                  title: hosts.chengdu?.en ?? "A university in Chengdu",
+                  list: ["The campus and its museum", "Common herbs and a hands-on Chinese medicine activity", "Time with local students"],
+                },
+              ],
+            },
             hosts.hangzhou
-              ? `${hosts.hangzhou.en} hosts a campus visit in Hangzhou.`
-              : "In Hangzhou we plan to tour a university campus.",
-            `In Chengdu we plan to visit ${chengduHost} to learn about Chinese medicine and meet its students.`,
-            ...(hosts.shanghai && hosts.hangzhou ? [] : ["We’ll name the Hangzhou university once the visit is confirmed."]),
+              ? `In Hangzhou we plan to visit ${hosts.hangzhou.en}.`
+              : "In Hangzhou we plan to tour a university campus. We’ll name the university once the visit is confirmed.",
+            "The universities will confirm the dates and activities.",
           ],
         },
         {

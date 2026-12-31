@@ -1,5 +1,7 @@
 import { DayRoute } from "@/components/DayRoute";
 import { ExperienceArt } from "@/components/ExperienceArt";
+import { PriceTag } from "@/components/PriceTag";
+import { Rail } from "@/components/Rail";
 import { RegisterButton } from "@/components/RegisterButton";
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/Scene";
@@ -41,6 +43,7 @@ export function Home({ locale }: { locale: Locale }) {
             ))}
           </h1>
           <p className="hero__lead">{home.lead}</p>
+          <PriceTag price={home.price} />
           <div className="hero__actions">
             <RegisterButton locale={locale} />
             <SmartLink href="/program" locale={locale} className="button button--quiet">
@@ -52,7 +55,6 @@ export function Home({ locale }: { locale: Locale }) {
 
       <section className="wrap intro">
         <Reveal>
-          <p className="intro__statement">{home.intro}</p>
           <dl className="intro__facts">
             {home.facts.map((fact) => (
               <div key={fact.label}>
@@ -62,6 +64,20 @@ export function Home({ locale }: { locale: Locale }) {
             ))}
           </dl>
         </Reveal>
+      </section>
+
+      <section className="wrap why">
+        <h2>{home.why.title}</h2>
+        <ul>
+          {home.why.items.map((item) => (
+            <li key={item.title}>
+              <Reveal>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="cities" aria-labelledby="cities-title">
@@ -96,20 +112,6 @@ export function Home({ locale }: { locale: Locale }) {
         })}
       </section>
 
-      <section className="wrap why">
-        <h2>{home.why.title}</h2>
-        <ul>
-          {home.why.items.map((item) => (
-            <li key={item.title}>
-              <Reveal>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="wrap section days" aria-labelledby="days-title">
         <Reveal>
           <div className="section__head">
@@ -138,18 +140,77 @@ export function Home({ locale }: { locale: Locale }) {
           <h2>{home.experiences.title}</h2>
           <p>{home.experiences.lead}</p>
         </div>
+        <Rail label={home.experiences.title} previous={home.experiences.previous} next={home.experiences.next}>
+          <ul>
+            {home.experiences.items.map((item) => (
+              <li key={item.art}>
+                <Reveal>
+                  <ExperienceArt kind={item.art} alt={item.alt} />
+                  <p className="experiences__city">{cities[item.city].name}</p>
+                  <h3>{item.name}</h3>
+                  <p>{item.body}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Rail>
+      </section>
+
+      <section className="wrap section money">
+        <div className="section__head">
+          <h2>{home.money.title}</h2>
+          <p>{home.money.lead}</p>
+        </div>
+        <div className="money__cards">
+          <div className="money__price">
+            <PriceTag price={home.price} />
+            <h3>{home.money.included.title}</h3>
+            <ul>
+              {home.money.included.list.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p>{home.money.included.not}</p>
+            <SmartLink href="/program#included" locale={locale} className="button button--quiet">
+              {home.money.included.more}
+            </SmartLink>
+          </div>
+          <div className="money__awards">
+            <h3>{home.money.awards.title}</h3>
+            <p>{home.money.awards.body}</p>
+            <dl>
+              {home.money.awards.items.map((item) => (
+                <div key={item.name}>
+                  <dt>{item.name}</dt>
+                  <dd>{item.amount}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>{home.money.awards.note}</p>
+            <SmartLink href="/program#scholarship" locale={locale} className="button button--light">
+              {home.money.awards.more}
+            </SmartLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="campus">
+        <div className="section__head">
+          <h2>{home.campus.title}</h2>
+          <p>{home.campus.lead}</p>
+        </div>
         <ul>
-          {home.experiences.items.map((item) => (
-            <li key={item.art}>
-              <Reveal>
-                <ExperienceArt kind={item.art} alt={item.alt} />
-                <p className="experiences__city">{cities[item.city].name}</p>
-                <h3>{item.name}</h3>
-                <p>{item.body}</p>
-              </Reveal>
+          {home.campus.items.map((item) => (
+            <li key={item.title}>
+              <p>{item.tag}</p>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
             </li>
           ))}
         </ul>
+        <SmartLink href="/about#hosts" locale={locale} className="button button--quiet">
+          {home.campus.more}
+        </SmartLink>
       </section>
 
       <section className="wrap section split">

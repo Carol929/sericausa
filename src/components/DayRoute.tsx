@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { City } from "@/content/types";
+import { Arrow } from "./Arrow";
 
 type RouteDay = { city: City; title: string; body: string; heading: string; kinds?: string[] };
 
@@ -158,7 +159,7 @@ export function DayRoute({ label, previous, next, days, cities }: Props) {
               )}
             </div>
           </div>
-          <div className="route__buttons">
+          <div className="round-buttons">
             <button type="button" aria-label={previous} disabled={current === 0} onClick={() => show(current - 1)}>
               <Arrow flip />
             </button>
@@ -172,13 +173,5 @@ export function DayRoute({ label, previous, next, days, cities }: Props) {
         </div>
       </div>
     </div>
-  );
-}
-
-function Arrow({ flip }: { flip?: boolean }) {
-  return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style={flip ? { rotate: "180deg" } : undefined}>
-      <path d="M4 11h13M11.5 5l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
