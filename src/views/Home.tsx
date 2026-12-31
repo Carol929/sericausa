@@ -106,7 +106,12 @@ export function Home({ locale }: { locale: Locale }) {
             label={home.board.label}
             previous={home.board.previous}
             next={home.board.next}
-            days={days.map((day, i) => ({ ...day, heading: home.board.day(i + 1, cities[day.city].name) }))}
+            days={days.map((day, i) => ({
+              city: day.city,
+              title: day.title,
+              body: day.body,
+              heading: home.board.day(i + 1, cities[day.city].name),
+            }))}
             cities={route.map((key) => ({ key, name: cities[key].name, nights: cities[key].nights }))}
           />
           <p className="days__note">{home.board.note}</p>

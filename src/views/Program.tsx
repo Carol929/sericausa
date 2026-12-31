@@ -47,7 +47,14 @@ export function Program({ locale }: { locale: Locale }) {
                             <span className="visually-hidden">{program.dayLabel(day.n)}: </span>
                             {day.title}
                           </h3>
-                          <p>{day.body}</p>
+                          <dl>
+                            {day.plan.map((part) => (
+                              <div key={part.time}>
+                                <dt>{part.time}</dt>
+                                <dd>{part.what}</dd>
+                              </div>
+                            ))}
+                          </dl>
                           {day.art && <ExperienceArt kind={day.art} alt="" />}
                         </div>
                       </Reveal>

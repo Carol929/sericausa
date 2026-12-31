@@ -2,6 +2,7 @@ import { hosts, site } from "@/site";
 import type { Content } from "./types";
 
 const shanghaiHost = hosts.shanghai?.en ?? "a university in Shanghai";
+const chengduHost = hosts.chengdu?.en ?? "a university in Chengdu";
 const hangzhouHost = hosts.hangzhou?.en ?? "a university in Hangzhou";
 
 export const en: Content = {
@@ -47,78 +48,146 @@ export const en: Content = {
       city: "shanghai",
       title: "Arrive in Shanghai",
       body: "We meet you at the airport and check in together. Over your first dinner in China you get to know the group, and the leaders go over safety and the two weeks ahead.",
+      plan: [
+        { time: "Afternoon", what: "Land at Shanghai Pudong, where we meet you and take a private coach to the hotel." },
+        { time: "Evening", what: "Your first dinner together. The leaders go over safety and the two weeks ahead, then it’s an early night to get over the flight." },
+      ],
     },
     {
       city: "shanghai",
       title: "Meet the host university",
       body: `Opening ceremony at ${hosts.shanghai?.en ?? "our host university"}, then a look around campus. You and the Chinese students tell each other about yourselves and your hometowns, and the day ends with a welcome dinner.`,
+      plan: [
+        { time: "Morning", what: `Opening ceremony at ${hosts.shanghai?.en ?? "our host university"}, then a look around campus.` },
+        { time: "Afternoon", what: "Get to know the Chinese students you’ll spend the week with. Everyone talks about themselves and their hometown." },
+        { time: "Evening", what: "Welcome dinner." },
+      ],
     },
     {
       city: "shanghai",
       title: "Sharing traditions",
       body: "Chinese students teach you something of theirs, and you teach them something of yours. You might try on hanfu, traditional Chinese dress, learn Go or Chinese chess, then show them how you play chess at home. The university will settle the exact activities.",
+      plan: [
+        { time: "Morning", what: "Chinese students lead the way. You might try on hanfu, traditional Chinese dress, and find out what the collar, sash and patterns mean, or learn Go or Chinese chess. The university will settle the exact activities." },
+        { time: "Afternoon", what: "Your turn to teach. Show them how you play chess at home, or share a hobby or a tradition of your own." },
+        { time: "Evening", what: "Free time." },
+      ],
       art: "hanfu",
     },
     {
       city: "shanghai",
       title: "Make a scented sachet",
-      body: "In the morning, see how a modern perfume is put together and mix a scent you like. In the afternoon, learn about China’s long incense tradition, smell your way through the spices and herbs, and make a sachet to take home.",
+      body: "In the morning, see AI help design a perfume, then mix a bottle of your own. In the afternoon, learn about China’s long incense tradition, smell your way through the spices and herbs, and make a sachet to take home.",
+      plan: [
+        { time: "Morning", what: "A day about scent at the university’s own fragrance and cosmetics department. Find out how a modern perfume is put together, see a demonstration of AI perfume design, and mix a bottle of your own." },
+        { time: "Afternoon", what: "Lunch with Chinese students in the campus dining hall. Then learn about China’s incense tradition, get to know the spices and herbs, and make a scented sachet to take home." },
+        { time: "Evening", what: "Free time." },
+      ],
       art: "sachet",
     },
     {
       city: "shanghai",
       title: "Calligraphy and the pipa",
       body: "Pick up some everyday Chinese and write characters with a brush. Then hear the pipa, a four-stringed lute, played up close and try it yourself. You’ll also meet student clubs that practice traditional arts.",
+      plan: [
+        { time: "Morning", what: "A Chinese lesson and a calligraphy lesson. Pick up some everyday phrases, then write characters with a brush." },
+        { time: "Afternoon", what: "Hear the pipa, a four-stringed lute, played up close, learn the basic finger movements and try it yourself. Student clubs show you Peking opera and other traditional arts, and you can join in." },
+        { time: "Evening", what: "Move to a hotel in central Shanghai." },
+      ],
       art: "pipa",
     },
     {
       city: "shanghai",
       title: "Exploring Shanghai",
-      body: "Ancient bronzes, ceramics and paintings at a museum, then a walk along Suzhou Creek to the Bund, where century-old buildings face the towers across the river. In the evening, see the old town lit up.",
+      body: "Ancient Chinese art at Shanghai Museum East, then the Sihang Warehouse memorial and a walk along Suzhou Creek. In the evening, see the lights on the Bund and around Yu Garden.",
+      plan: [
+        { time: "Morning", what: "Shanghai Museum East, for ancient bronzes, ceramics, painting and calligraphy." },
+        { time: "Afternoon", what: "The Sihang Warehouse memorial, on the site of a famous stand in the 1937 battle for the city, then a walk along Suzhou Creek to Waibaidu Bridge." },
+        { time: "Evening", what: "The Bund, where century-old buildings face the towers across the river, then the old town around Yu Garden, lit up for the night." },
+      ],
     },
     {
       city: "hangzhou",
       title: "Train to Hangzhou",
-      body: "About an hour by high-speed train. In the afternoon we plan to visit a museum or cultural center to see how people in China have played and relaxed for centuries. The evening is free.",
+      body: "About an hour by high-speed train. In the afternoon we plan to visit the board games museum at the Hangzhou Go and chess center, where the Asian Games held its Go, Chinese chess and chess events.",
+      plan: [
+        { time: "Morning", what: "Take the high-speed train to Hangzhou, about an hour." },
+        { time: "Afternoon", what: "We plan to visit the board games museum at the Hangzhou Go and chess center, where the Hangzhou Asian Games held its Go, Chinese chess and chess events." },
+        { time: "Evening", what: "Free time." },
+      ],
     },
     {
       city: "hangzhou",
       title: "West Lake, silk and tea",
-      body: "Walk the long causeway across West Lake, past arched bridges and willows. See how silk goes from cocoon to cloth, then visit a tea garden to learn how Longjing green tea is picked and pan-dried, and sit down for a cup.",
+      body: "Walk the Su Causeway across West Lake, then see how silk is made at the China National Silk Museum. In the afternoon, visit the China National Tea Museum and a Longjing tea garden, and sit down for a cup.",
+      plan: [
+        { time: "Morning", what: "Walk the Su Causeway across West Lake, past arched bridges with hills behind them. Then see how silk goes from cocoon to cloth at the China National Silk Museum." },
+        { time: "Afternoon", what: "The China National Tea Museum and a Longjing tea garden. Learn how the leaves are picked and pan-dried, then sit down for a cup." },
+        { time: "Evening", what: "Free time." },
+      ],
       art: "lake",
     },
     {
       city: "hangzhou",
       title: "A slow morning and a campus visit",
       body: "Sleep in, or spend the morning as you like. In the afternoon we plan to visit a university campus in Hangzhou and see where Chinese students study and live.",
+      plan: [
+        { time: "Morning", what: "Nothing planned. Sleep in, or take it easy." },
+        { time: "Afternoon", what: "We plan to visit a university campus in Hangzhou and see where Chinese students study and live." },
+        { time: "Evening", what: "Free time." },
+      ],
     },
     {
       city: "chengdu",
       title: "Teahouses and Sichuan opera",
-      body: "Fly to Chengdu, about three hours. Settle into an old teahouse and learn to drink from a lidded bowl, the way locals do. That evening, or another night in Chengdu, we plan to see Sichuan opera and its face changing, where a performer’s painted mask switches in a blink.",
+      body: "Fly to Chengdu, about three hours, and settle into the Heming Teahouse, which opened in 1923. Learn to drink from a lidded bowl, the way locals do. In the evening we plan to see Sichuan opera and its face changing.",
+      plan: [
+        { time: "Morning", what: "Fly to Chengdu, about three hours." },
+        { time: "Afternoon", what: "The Heming Teahouse in People’s Park has been open since 1923. Learn to drink tea from a lidded bowl and see how people in Chengdu spend an afternoon." },
+        { time: "Evening", what: "We plan to see Sichuan opera and its face changing, where a performer’s painted mask switches in a blink. It may move to another night in Chengdu." },
+      ],
       art: "opera",
     },
     {
       city: "chengdu",
       title: "A day with giant pandas",
-      body: "We go in early, when the pandas are most active, to watch them eat bamboo, climb and play. Guides explain how they live, what they eat and how they’re bred and protected, and we plan for you to help make panda food. Everyone stays at a safe distance, so there’s no touching or holding.",
+      body: "Start early at the Chengdu Research Base of Giant Panda Breeding, watching the pandas eat bamboo, climb and play. In the afternoon, visit the panda museum, learn how they live and are protected, and help make their food.",
+      plan: [
+        { time: "Morning", what: "Reach the Chengdu Research Base of Giant Panda Breeding as it opens, when the pandas are most active, and watch them eat bamboo, climb and play." },
+        { time: "Afternoon", what: "Visit the panda museum with a guide to learn how pandas live, what they eat, and how they’re bred and protected. You can even look at panda droppings to see how they digest bamboo. Then help make panda food." },
+        { time: "Evening", what: "Free time." },
+        { time: "Note", what: "Everyone follows the base’s rules and stays at a safe distance, so there’s no touching or holding the pandas. The base will confirm the final activities." },
+      ],
       art: "panda",
     },
     {
       city: "chengdu",
       title: "Chinese medicine at a university",
-      body: "We plan to visit a university in Chengdu, with its campus and a museum of Chinese medicine. Get to know common herbs, find out how they turn up in everyday life, and meet the students. The university will choose the hands-on activity.",
+      body: `We plan to visit ${chengduHost}, with its campus and museum. Get to know common herbs, find out how Chinese medicine turns up in everyday life, and try an activity with the students.`,
+      plan: [
+        { time: "Morning", what: `We plan to visit ${chengduHost}, with its campus and museum, and get to know common herbs and the ideas behind Chinese medicine.` },
+        { time: "Afternoon", what: "A hands-on Chinese medicine activity with the students, chosen by the university." },
+        { time: "Evening", what: "Free time." },
+      ],
     },
     {
       city: "chengdu",
       title: "Mahjong and a farewell",
-      body: "Learn where mahjong comes from and how it’s played in Sichuan, then sit down for a few games, with no money involved. In the afternoon, visit a museum or a lively part of the city. The closing ceremony and dinner are in the evening, and you get your certificate.",
+      body: "Learn where mahjong comes from and how it’s played in Sichuan, then sit down for a few games, with no money involved. If you know American mahjong, show us the difference. The closing ceremony and dinner are in the evening, and you get your certificate.",
+      plan: [
+        { time: "Morning", what: "A mahjong class. Learn where the game comes from and what the tiles mean, then play Sichuan mahjong, which uses just 108 tiles, four to a table. If you know American mahjong, show us how the two differ. No money is involved." },
+        { time: "Afternoon", what: "Chengdu Museum, for the story of the city, or a look around Chunxi Road and Taikoo Li, its busiest shopping streets." },
+        { time: "Evening", what: "Closing ceremony and farewell dinner, where you get your certificate." },
+      ],
       art: "tea",
     },
     {
       city: "chengdu",
       title: "Fly home",
       body: "We take the group to the airport in Chengdu for the flight home. Flights to the US usually connect through another city.",
+      plan: [
+        { time: "Morning", what: "We take the group to the airport for the flight home. Flights to the US usually connect through another city." },
+      ],
     },
   ],
 
@@ -144,6 +213,7 @@ export const en: Content = {
       name: "Chengdu",
       otherName: "成都",
       nights: "4 nights",
+      host: `A visit to ${chengduHost}`,
       arrive: "About 3 hours by air from Hangzhou",
       summary:
         "Lidded bowls of tea, Sichuan opera, mahjong and giant pandas, and a visit to a university to learn about Chinese medicine.",
@@ -268,6 +338,7 @@ export const en: Content = {
             { label: "Route", value: "Shanghai, Hangzhou and Chengdu, 14 days and 13 nights" },
             { label: "Group", value: "About 30 people, aged 16 and up" },
             ...(hosts.shanghai ? [{ label: "Shanghai host", value: hosts.shanghai.en }] : []),
+            ...(hosts.chengdu ? [{ label: "Chengdu university", value: hosts.chengdu.en }] : []),
           ],
         },
         {
@@ -279,8 +350,8 @@ export const en: Content = {
               ? []
               : [
                   {
-                    label: hosts.shanghai ? "Hangzhou host" : "Host universities",
-                    value: "We’ll name each university once it’s confirmed",
+                    label: hosts.shanghai ? "Hangzhou campus visit" : "Host universities",
+                    value: hosts.shanghai ? "We’ll name the university once the visit is confirmed" : "We’ll name each university once it’s confirmed",
                   },
                 ]),
             { label: "Invitation letters", value: "Our hosts in China apply for these through [YES](/yes-visa)" },
@@ -312,6 +383,8 @@ export const en: Content = {
           list: [
             "Each day is planned around no more than two main blocks of activity, with time to rest. Most evenings are free. Under-18s go out only with a leader or an accompanying teacher.",
             "No required shopping stops.",
+            "The plan is to stay near the host university for the first four nights in Shanghai and in the city center for the last two, then near West Lake in Hangzhou and in the center of Chengdu.",
+            "Most meals are shared with the group. Sichuan food is spicy, so we’ll ask restaurants in Chengdu to go easy on the chili.",
             "Two people to a room, with rooms assigned by gender.",
             "A private coach for travel inside each city.",
           ],
@@ -675,7 +748,8 @@ export const en: Content = {
             hosts.hangzhou
               ? `${hosts.hangzhou.en} hosts a campus visit in Hangzhou.`
               : "In Hangzhou we plan to tour a university campus.",
-            "In Chengdu we plan to visit a university to learn about Chinese medicine. We name a host here only once it’s confirmed.",
+            `In Chengdu we plan to visit ${chengduHost} to learn about Chinese medicine and meet its students.`,
+            ...(hosts.shanghai && hosts.hangzhou ? [] : ["We’ll name the Hangzhou university once the visit is confirmed."]),
           ],
         },
         {

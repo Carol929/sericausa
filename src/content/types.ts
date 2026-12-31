@@ -16,7 +16,15 @@ export type ProsePage = {
 /** The square drawings, see ExperienceArt. */
 export type Art = "sachet" | "pipa" | "hanfu" | "go" | "lake" | "opera" | "tea" | "panda";
 
-export type Day = { city: City; title: string; body: string; art?: Art };
+export type Day = {
+  city: City;
+  title: string;
+  /** The day in a few lines, for the home page. */
+  body: string;
+  /** The day in full, for the program page. */
+  plan: { time: string; what: string }[];
+  art?: Art;
+};
 
 export const proseSlugs = [
   "yes-visa",

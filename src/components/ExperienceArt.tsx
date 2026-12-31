@@ -101,7 +101,7 @@ function Hanfu() {
       <circle cx="14" cy="81" r="8" fill="#b49a64" />
       <circle cx="386" cy="81" r="8" fill="#b49a64" />
       {(["left", "right"] as const).map((side) => (
-        <g key={side} transform={side === "right" ? "matrix(-1 0 0 1 400 0)" : undefined}>
+        <g key={side} transform={side === "right" ? "matrix(-1 0 0 1 399 0)" : undefined}>
           <g className="move move--sleeve">
             <path d={sleeve} fill="url(#hf-sleeve)" />
             <path d="M46 92Q36 92 36 102V224Q36 240 52 239L58 238.4V92Z" fill="#23374d" />
@@ -219,11 +219,11 @@ function Fade({ id, stops, across = false }: { id: string; stops: string[]; acro
   );
 }
 
-/** Draws its children, then the same again as in a mirror down the middle. */
+/** Draws its children, then the same again as in a mirror. The halves overlap a little, so no seam shows. */
 const Mirrored = ({ children }: { children: React.ReactNode }) => (
   <>
     <g>{children}</g>
-    <g transform="matrix(-1 0 0 1 400 0)">{children}</g>
+    <g transform="matrix(-1 0 0 1 399 0)">{children}</g>
   </>
 );
 
