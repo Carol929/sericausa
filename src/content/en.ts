@@ -55,8 +55,8 @@ export const en: Content = {
     },
     {
       city: "shanghai",
-      title: "Board games day",
-      body: "Learn Go and Chinese chess from Chinese students, teach them international chess, and play some friendly games together.",
+      title: "Sharing traditions",
+      body: "A day of swapping traditions with Chinese students. It might include board games or hanfu, traditional Chinese dress.",
     },
     {
       city: "shanghai",
@@ -76,7 +76,7 @@ export const en: Content = {
     {
       city: "hangzhou",
       title: "Train to Hangzhou",
-      body: "About an hour by high-speed train, then an introduction to China’s board and card games.",
+      body: "About an hour by high-speed train, then a first cultural visit in the city.",
     },
     {
       city: "hangzhou",
@@ -122,7 +122,7 @@ export const en: Content = {
       nights: "6 nights",
       host: hosts.shanghai ? `Hosted by ${shanghaiHost}` : "To be hosted by a university in Shanghai",
       summary:
-        "Board games, scent, calligraphy and traditional arts on campus, then the city’s museums and historic neighborhoods.",
+        "Time on campus with Chinese students, scent, calligraphy and traditional arts, then the city’s museums and historic neighborhoods.",
     },
     hangzhou: {
       name: "Hangzhou",
@@ -131,7 +131,7 @@ export const en: Content = {
       host: `A visit to ${hangzhouHost}`,
       arrive: "About 1 hour by train from Shanghai",
       summary:
-        "West Lake, silk, tea and board games, and a visit to a university campus.",
+        "West Lake, silk and tea, and a visit to a university campus.",
     },
     chengdu: {
       name: "Chengdu",
@@ -146,11 +146,11 @@ export const en: Content = {
   home: {
     metaTitle: "Serica | US–China youth exchange, spring 2027",
     description:
-      "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and young people aged 16 and up. Learn Go from Chinese students and teach them chess.",
+      "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and young people aged 16 and up. Campus life, traditional culture and three very different cities.",
     title: ["See China", "through its students"],
     lead: "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and other young people aged 16 and up.",
     intro:
-      "Learn Go from Chinese students, and teach them chess. In between come calligraphy, traditional arts, tea and giant pandas.",
+      "Spend time on campus with Chinese students, try calligraphy and other traditional arts, sit down for tea in Chengdu, and see giant pandas.",
     itineraryLink: "See all 14 days",
     facts: [
       { label: "When", value: "Early April or early May 2027" },
@@ -158,34 +158,34 @@ export const en: Content = {
       { label: "Ages", value: "16 and up" },
     ],
     board: {
-      title: "Fourteen days, one stone at a time",
-      label: "Draft itinerary, one stone for each day",
-      hint: "Each stone is one day of the trip. Pick one to see the plan.",
+      title: "Fourteen days, one at a time",
+      label: "Draft itinerary, one marker for each day",
+      hint: "Each number is one day of the trip. Pick one to see the plan.",
       day: (n, city) => `Day ${n}, ${city}`,
       previous: "Previous day",
       next: "Next day",
     },
-    games: {
-      title: "Three board games, taught in both directions",
-      lead: "Lessons in Go and Chinese chess start from the basics. Then you trade places, and the American side teaches international chess. The games are friendly, and mixed teams play together.",
+    threads: {
+      title: "Campus, culture and city life",
+      lead: "Three threads run through the trip, from the old water country around Shanghai and Hangzhou to the teahouses of Sichuan.",
       items: [
         {
-          kind: "go",
-          name: "Go",
-          body: "Called weiqi in China. Two players take turns placing black and white stones to surround territory.",
+          kind: "campus",
+          name: "Campus",
+          body: "Join classes and activities with Chinese students. They’ll share what they’re interested in, and you can do the same.",
           alt: "The corner of a Go board after five moves",
         },
         {
-          kind: "xiangqi",
-          name: "Chinese chess",
-          body: "Called xiangqi in China. The pieces stand on the points where lines cross, and a river separates the two sides.",
-          alt: "The red side of a Chinese chess board after the central cannon opening",
+          kind: "culture",
+          name: "Traditional culture",
+          body: "Calligraphy, incense, silk, tea and Chinese medicine, with chances to try things with your own hands.",
+          alt: "A pale green hanfu robe with a red sash, hanging from a wooden rod",
         },
         {
-          kind: "chess",
-          name: "International chess",
-          body: "This one is yours to teach. Chinese students learn it from the American participants.",
-          alt: "The middle of a chessboard after each side has moved its king’s pawn two squares",
+          kind: "city",
+          name: "City life",
+          body: "Old neighborhoods in Shanghai, West Lake in Hangzhou, then teahouses, mahjong and giant pandas in Chengdu.",
+          alt: "A covered tea bowl on a teahouse table, next to two mahjong tiles",
         },
       ],
     },
@@ -502,10 +502,10 @@ export const en: Content = {
           ],
         },
         {
-          id: "games",
-          title: "Do I need to know Go or chess?",
+          id: "experience",
+          title: "Do I need experience for the cultural activities?",
           blocks: [
-            "The Go and Chinese chess lessons start from the basics. If you already play chess, you can help teach it.",
+            "No. Calligraphy, board games and the rest all start from the basics. If you have a skill or hobby of your own, you’re welcome to share it.",
           ],
         },
         {
@@ -625,7 +625,7 @@ export const en: Content = {
           id: "hosts",
           title: "Our hosts in China",
           blocks: [
-            `${hosts.shanghai?.en ?? "A university in Shanghai"} ${hosts.shanghai ? "hosts" : "is expected to host"} the Shanghai part of the program. The plan includes board games, scent and calligraphy with its students.`,
+            `${hosts.shanghai?.en ?? "A university in Shanghai"} ${hosts.shanghai ? "hosts" : "is expected to host"} the Shanghai part of the program. The plan includes classes and cultural activities with its students.`,
             hosts.hangzhou
               ? `${hosts.hangzhou.en} hosts a campus visit in Hangzhou.`
               : "In Hangzhou we plan to tour a university campus.",

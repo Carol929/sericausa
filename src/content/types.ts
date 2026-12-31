@@ -67,10 +67,10 @@ export type Content = {
       previous: string;
       next: string;
     };
-    games: {
+    threads: {
       title: string;
       lead: string;
-      items: { kind: "go" | "xiangqi" | "chess"; name: string; body: string; alt: string }[];
+      items: { kind: "campus" | "culture" | "city"; name: string; body: string; alt: string }[];
     };
     citiesTitle: string;
     parents: { title: string; items: { title: string; body: string }[]; more: string };

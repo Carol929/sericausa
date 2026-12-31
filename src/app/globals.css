@@ -1018,9 +1018,9 @@ button {
   }
 }
 
-/* Games */
+/* The three threads of the trip */
 
-.games {
+.threads {
   margin-inline: var(--inset);
   padding: clamp(4rem, 8vw, 7.5rem) calc(var(--gutter) - var(--inset));
   border-radius: var(--round);
@@ -1028,7 +1028,7 @@ button {
   color: var(--ivory);
 }
 
-.games ul {
+.threads ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3rem clamp(1.25rem, 2.6vw, 2.5rem);
@@ -1037,24 +1037,24 @@ button {
   list-style: none;
 }
 
-.games h3 {
+.threads h3 {
   margin-top: 1.6rem;
   font-size: 1.75rem;
 }
 
-.games li p {
+.threads li p {
   margin-top: 0.5rem;
   color: rgb(248 245 239 / 0.86);
 }
 
-.game-board {
+.thread-art {
   display: block;
   width: 100%;
   border-radius: calc(var(--round) * 0.75);
   box-shadow: 0 1.75rem 3rem -1.25rem rgb(0 0 0 / 0.55);
 }
 
-.game-board text {
+.thread-art text {
   fill: var(--cinnabar);
   font-family: "Kaiti SC", KaiTi, STKaiti, "Noto Serif SC", serif;
   font-size: 34px;
@@ -1068,7 +1068,7 @@ button {
 }
 
 @media (max-width: 52rem) {
-  .games ul {
+  .threads ul {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1513,7 +1513,7 @@ button {
 
 .site-footer :focus-visible,
 .city--shanghai :focus-visible,
-.games :focus-visible,
+.threads :focus-visible,
 .closing :focus-visible {
   outline-color: #fff;
 }
@@ -1599,33 +1599,36 @@ button {
     transform: translateY(-1.75rem) scale(1.15);
   }
 
-  .games [data-waiting] .move--place {
+  .threads [data-waiting] .move--place {
     opacity: 0;
     transform: translateY(-18px);
   }
 
-  .games [data-waiting] .move--cannon {
-    transform: translateX(228px);
+  .threads [data-waiting] .move--sleeve {
+    transform: scaleX(0.4);
   }
 
-  .games [data-waiting] .move--white-pawn {
-    transform: translateY(200px);
+  .threads [data-waiting] .move--lid {
+    transform: translateY(-34px);
   }
 
-  .games [data-waiting] .move--black-pawn {
-    transform: translateY(-200px);
+  .threads [data-waiting] .move--steam {
+    opacity: 0;
+    transform: translateY(24px);
   }
 
-  .move--cannon {
+  .move--sleeve {
+    transform-origin: 160px 92px;
+    transition: transform 1.4s var(--ease);
     transition-delay: 0.45s;
   }
 
-  .move--white-pawn {
+  .move--lid {
     transition-delay: 0.6s;
   }
 
-  .move--black-pawn {
-    transition-delay: 1.3s;
+  .move--steam {
+    transition: opacity 1.6s ease 1.2s, transform 2s var(--ease) 1.2s;
   }
 
   @supports (animation-timeline: view()) {

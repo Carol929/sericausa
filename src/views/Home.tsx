@@ -1,10 +1,10 @@
 import { DayRoute } from "@/components/DayRoute";
-import { GameBoard } from "@/components/GameBoard";
 import { RegisterButton } from "@/components/RegisterButton";
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/Scene";
 import { SilkRibbon } from "@/components/SilkRibbon";
 import { RichText, SmartLink } from "@/components/links";
+import { ThreadArt } from "@/components/ThreadArt";
 import { getContent } from "@/content";
 import type { City } from "@/content/types";
 import { site, type Locale } from "@/site";
@@ -112,18 +112,18 @@ export function Home({ locale }: { locale: Locale }) {
         </Reveal>
       </section>
 
-      <section className="games">
+      <section className="threads">
         <div className="section__head">
-          <h2>{home.games.title}</h2>
-          <p>{home.games.lead}</p>
+          <h2>{home.threads.title}</h2>
+          <p>{home.threads.lead}</p>
         </div>
         <ul>
-          {home.games.items.map((game) => (
-            <li key={game.kind}>
+          {home.threads.items.map((thread) => (
+            <li key={thread.kind}>
               <Reveal>
-                <GameBoard kind={game.kind} alt={game.alt} />
-                <h3>{game.name}</h3>
-                <p>{game.body}</p>
+                <ThreadArt kind={thread.kind} alt={thread.alt} />
+                <h3>{thread.name}</h3>
+                <p>{thread.body}</p>
               </Reveal>
             </li>
           ))}
