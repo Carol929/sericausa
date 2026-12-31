@@ -2,7 +2,7 @@ import { hosts, site } from "@/site";
 import type { Content } from "./types";
 
 const shanghaiHost = hosts.shanghai?.en ?? "a university in Shanghai";
-const hangzhouHost = hosts.hangzhou?.en ?? "a host university in Hangzhou";
+const hangzhouHost = hosts.hangzhou?.en ?? "a university in Hangzhou";
 
 export const en: Content = {
   htmlLang: "en",
@@ -46,67 +46,67 @@ export const en: Content = {
     {
       city: "shanghai",
       title: "Arrive in Shanghai",
-      body: "We meet you at Pudong Airport, check in at the hotel and have dinner together. The leaders go over safety and how the first days will work.",
+      body: "We meet you at the airport and check in together. In the evening the leaders go over safety and how the trip will work.",
     },
     {
       city: "shanghai",
       title: "Meet the host university",
-      body: `Opening ceremony and a campus tour at ${hosts.shanghai?.en ?? "our host university"}. You get to know the Chinese students, then join them for a welcome dinner.`,
+      body: `Opening ceremony at ${hosts.shanghai?.en ?? "our host university"}, and your first meeting with the Chinese students.`,
     },
     {
       city: "shanghai",
       title: "Board games day",
-      body: "Learn Go and Chinese chess from the basics, then teach international chess to the Chinese students. Mixed teams play each other to finish the day.",
+      body: "Learn Go and Chinese chess from Chinese students, teach them international chess, and play some friendly games together.",
     },
     {
       city: "shanghai",
-      title: "The science of scent",
-      body: "Visit the university’s perfume and cosmetics department, watch an AI scent-blending demo and mix a perfume of your own. After lunch in the student cafeteria, learn about traditional Chinese incense and make a scented sachet.",
+      title: "Scent, old and new",
+      body: "China’s incense tradition and how modern perfume is made, with a chance to make something yourself.",
     },
     {
       city: "shanghai",
-      title: "Chinese, calligraphy and opera",
-      body: "Chinese language and calligraphy classes, then Peking opera and Sichuan face-changing with student clubs. In the evening we move to a hotel in the city.",
+      title: "Language, calligraphy and traditional arts",
+      body: "Try Chinese language and calligraphy, and meet student clubs that perform traditional arts.",
     },
     {
       city: "shanghai",
-      title: "Shanghai’s history on foot",
-      body: "Shanghai Museum East, the Sihang Warehouse memorial, and a walk along Suzhou Creek to Waibaidu Bridge. We see the Bund and Yu Garden after dark.",
+      title: "Exploring Shanghai",
+      body: "A day in the city, with museums and historic neighborhoods.",
     },
     {
       city: "hangzhou",
       title: "Train to Hangzhou",
-      body: "About an hour by high-speed train. We visit the chess and card games museum at the Hangzhou Chess Academy, in the building that hosted board games at the Asian Games.",
+      body: "About an hour by high-speed train, then an introduction to China’s board and card games.",
     },
     {
       city: "hangzhou",
       title: "West Lake, silk and tea",
-      body: "Walk the Su Causeway on West Lake and visit the China National Silk Museum. Then the China National Tea Museum and the Longjing tea fields.",
+      body: "Time at West Lake, and a look at the silk and tea Hangzhou is known for.",
     },
     {
       city: "hangzhou",
-      title: "Host university, first day",
-      body: "A talk on the culture of board games, then both sides teach each other. You also tour the campus, meet student clubs and play some friendly games.",
-    },
-    {
-      city: "hangzhou",
-      title: "Host university, second day",
-      body: "The history and culture of Zhejiang province, a visit to an AI lab, a technology talk and small-group discussions.",
+      title: "A slow morning and a campus visit",
+      body: "The morning is free. In the afternoon we plan to visit a university campus in Hangzhou.",
     },
     {
       city: "chengdu",
       title: "Fly to Chengdu",
-      body: "About three hours by air. We drink covered-bowl tea at Heming Teahouse in People’s Park, which has been open since 1923.",
+      body: "About three hours by air, then a first taste of Chengdu’s teahouse culture.",
     },
     {
       city: "chengdu",
-      title: "Pandas and the Three Kingdoms",
-      body: "A morning at the panda base, watching the pandas and learning how they live and how they’re protected. Visitors can’t touch or hold the animals. Later, Three Kingdoms history at Wuhou Shrine.",
+      title: "A day with giant pandas",
+      body: "Watch the pandas and learn how they’re studied and protected. Visitors can’t touch or hold the animals.",
+    },
+    {
+      city: "chengdu",
+      title: "Chinese medicine at a university",
+      body: "We plan to visit a university in Chengdu to learn about traditional Chinese medicine and meet students.",
     },
     {
       city: "chengdu",
       title: "Mahjong and a farewell",
-      body: "A class on mahjong and its place in Chinese social life, a visit to Chengdu Museum, then the closing ceremony, where you get your certificate, and dinner.",
+      body: "Learn mahjong and its place in Chinese social life, with time to see more of Chengdu. In the evening, the closing ceremony, where you get your certificate.",
     },
     {
       city: "chengdu",
@@ -122,24 +122,24 @@ export const en: Content = {
       nights: "6 nights",
       host: hosts.shanghai ? `Hosted by ${shanghaiHost}` : "To be hosted by a university in Shanghai",
       summary:
-        "A full day of board games, a perfume lab, calligraphy and opera on campus. Then the city: Shanghai Museum East, Suzhou Creek and the Bund.",
+        "Board games, scent, calligraphy and traditional arts on campus, then the city’s museums and historic neighborhoods.",
     },
     hangzhou: {
       name: "Hangzhou",
       otherName: "杭州",
-      nights: "4 nights",
-      host: `Two days with ${hangzhouHost}`,
+      nights: "3 nights",
+      host: `A visit to ${hangzhouHost}`,
       arrive: "About 1 hour by train from Shanghai",
       summary:
-        "Two days on campus with a visit to an AI lab. West Lake, the silk museum, Longjing tea fields and a museum of chess and card games.",
+        "West Lake, silk, tea and board games, and a visit to a university campus.",
     },
     chengdu: {
       name: "Chengdu",
       otherName: "成都",
-      nights: "3 nights",
+      nights: "4 nights",
       arrive: "About 3 hours by air from Hangzhou",
       summary:
-        "A teahouse open since 1923, a morning watching giant pandas, Three Kingdoms history at Wuhou Shrine and a mahjong class.",
+        "Teahouses, giant pandas and mahjong, and a visit to a university to learn about Chinese medicine.",
     },
   },
 
@@ -150,7 +150,7 @@ export const en: Content = {
     title: ["See China", "through its students"],
     lead: "A 14-day exchange in Shanghai, Hangzhou and Chengdu for US college students and other young people aged 16 and up.",
     intro:
-      "Learn Go from Chinese students, and teach them chess. In between come calligraphy, opera, tea fields, a century-old teahouse and a morning with giant pandas.",
+      "Learn Go from Chinese students, and teach them chess. In between come calligraphy, traditional arts, tea and giant pandas.",
     itineraryLink: "See all 14 days",
     facts: [
       { label: "When", value: "Early April or early May 2027" },
@@ -252,11 +252,11 @@ export const en: Content = {
   program: {
     metaTitle: "Program and itinerary | Serica",
     description:
-      "The draft day-by-day itinerary for Serica’s spring 2027 exchange: 6 nights in Shanghai, 4 in Hangzhou and 3 in Chengdu.",
+      "The draft day-by-day itinerary for Serica’s spring 2027 exchange: 6 nights in Shanghai, 3 in Hangzhou and 4 in Chengdu.",
     title: "14 days in Shanghai, Hangzhou and Chengdu",
-    lead: "Six nights in Shanghai, four in Hangzhou and three in Chengdu, with classes and activities alongside Chinese students in the first two cities.",
+    lead: "Six nights in Shanghai, three in Hangzhou and four in Chengdu, with classes and activities alongside Chinese students in Shanghai and a university visit planned in Chengdu.",
     draft:
-      "This is a draft. We’re still agreeing dates and visits with our hosts, so the order or a particular visit may change. Everyone who applies will get the final itinerary in writing.",
+      "This is a draft, and it lists only the main plan for each day. We’re still agreeing dates and visits with our hosts, so the order or a particular visit may change. Everyone who applies will get the final itinerary in writing.",
     dayLabel: (n) => `Day ${n}`,
     pace: {
       id: "pace",
@@ -265,7 +265,7 @@ export const en: Content = {
         {
           list: [
             "Each day is planned around no more than two main blocks of activity, with time to rest. Most evenings are free. Under-18s go out only with a leader or an accompanying teacher.",
-            "No shopping stops and no commercial shows.",
+            "No required shopping and no commercial shows.",
             "Two people to a room, with rooms assigned by gender.",
             "A private coach for travel inside each city.",
           ],
@@ -276,7 +276,7 @@ export const en: Content = {
       id: "cost",
       title: "What it costs",
       blocks: [
-        "We haven’t set the price yet. We’re still confirming which costs in China will be covered by the YES program and our hosts.",
+        "We haven’t set the price yet. We’re still confirming which costs in China our hosts will cover.",
         "You will pay for your own international flights, and we recommend booking them together with the group. Before anyone is asked to pay us, we’ll publish the price with a written list of what it includes and what it doesn’t.",
         "Registering interest is free.",
       ],
@@ -625,10 +625,11 @@ export const en: Content = {
           id: "hosts",
           title: "Our hosts in China",
           blocks: [
-            `${hosts.shanghai?.en ?? "A university in Shanghai"} ${hosts.shanghai ? "hosts" : "is expected to host"} the Shanghai part of the program. The plan includes a board games day, scent workshops and calligraphy classes with its students.`,
+            `${hosts.shanghai?.en ?? "A university in Shanghai"} ${hosts.shanghai ? "hosts" : "is expected to host"} the Shanghai part of the program. The plan includes board games, scent and calligraphy with its students.`,
             hosts.hangzhou
-              ? `${hosts.hangzhou.en} hosts two days in Hangzhou.`
-              : "In Hangzhou the group will spend two days with a host university. We name a host here only once it’s confirmed.",
+              ? `${hosts.hangzhou.en} hosts a campus visit in Hangzhou.`
+              : "In Hangzhou we plan to tour a university campus.",
+            "In Chengdu we plan to visit a university to learn about Chinese medicine. We name a host here only once it’s confirmed.",
           ],
         },
         {
