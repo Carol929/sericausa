@@ -3,7 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { City } from "@/content/types";
 
-type RouteDay = { city: City; title: string; body: string; heading: string };
+type RouteDay = { city: City; title: string; body: string; heading: string; kinds?: string[] };
 
 type Props = {
   label: string;
@@ -149,6 +149,13 @@ export function DayRoute({ label, previous, next, days, cities }: Props) {
               <p className="route__heading">{day.heading}</p>
               <h3>{day.title}</h3>
               <p>{day.body}</p>
+              {day.kinds && (
+                <ul className="kinds">
+                  {day.kinds.map((kind) => (
+                    <li key={kind}>{kind}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
           <div className="route__buttons">

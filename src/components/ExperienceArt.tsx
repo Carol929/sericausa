@@ -529,8 +529,72 @@ function Panda() {
   );
 }
 
+/** A scent being blended: the formula rises from the bottle as a net of notes. */
+function Perfume() {
+  const notes: [number, number, number, string][] = [
+    [200, 128, 8, "#e3c793"],
+    [148, 98, 11, "#d94032"],
+    [250, 92, 13, "#e8dfd2"],
+    [104, 56, 8, "#a8bba6"],
+    [186, 46, 15, "#c5a46d"],
+    [292, 42, 9, "#d94032"],
+    [328, 104, 10, "#a8bba6"],
+    [64, 116, 10, "#e3c793"],
+  ];
+  const links = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [2, 5], [2, 6], [1, 7], [3, 4], [4, 5]];
+  return (
+    <>
+      <defs>
+        <Fade id="pf-wall" stops={["#1c2d40", "#4d6674"]} />
+        <Fade id="pf-table" stops={["#e8dfd2", "#c9b9a1"]} />
+        <Fade id="pf-gold" stops={["#8d7440", "#e8cf9c", "#b49a64", "#8d7440"]} across />
+        <Fade id="pf-glass" stops={["#b9c7c6", "#f8f5ef", "#dfe6e2", "#9fb0b1"]} across />
+        <Fade id="pf-scent" stops={["#e9b978", "#c9803c"]} />
+      </defs>
+      <rect width="400" height="400" fill="url(#pf-wall)" />
+      <circle cx="200" cy="210" r="150" fill="#f8f5ef" opacity="0.07" />
+      <rect y="334" width="400" height="66" fill="url(#pf-table)" />
+      <g className="move move--steam">
+        <path
+          d={links.map(([a, b]) => `M${notes[a][0]} ${notes[a][1]}L${notes[b][0]} ${notes[b][1]}`).join("")}
+          fill="none"
+          stroke="#e8dfd2"
+          strokeOpacity="0.5"
+          strokeWidth="2"
+        />
+        {notes.map(([x, y, r, colour]) => (
+          <g key={`${x}-${y}`}>
+            <circle cx={x} cy={y} r={r + 6} fill={colour} opacity="0.18" />
+            <circle cx={x} cy={y} r={r} fill={colour} />
+          </g>
+        ))}
+      </g>
+      <ellipse cx="206" cy="356" rx="112" ry="13" fill="#302522" opacity="0.28" />
+      <path d="M316 352L338 214L354 217L332 354Z" fill="#f8f5ef" />
+      <path d="M333 246L338 214L354 217L349 249Z" fill="#e9b978" opacity="0.75" />
+      <rect x="112" y="210" width="176" height="144" rx="30" fill="url(#pf-glass)" />
+      <rect x="125" y="223" width="150" height="118" rx="20" fill="#f3eee5" />
+      <path d="M125 252Q162 242 200 252T275 252V321Q275 341 255 341H145Q125 341 125 321Z" fill="url(#pf-scent)" />
+      <path d="M125 252Q162 242 200 252T275 252" fill="none" stroke="#f6d9a8" strokeWidth="3" />
+      <path d="M136 238V312" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="7" strokeLinecap="round" />
+      <circle cx="244" cy="300" r="5" fill="#f6d9a8" opacity="0.8" />
+      <circle cx="232" cy="318" r="3.5" fill="#f6d9a8" opacity="0.7" />
+      <circle cx="250" cy="280" r="3" fill="#f6d9a8" opacity="0.7" />
+      <rect x="170" y="272" width="60" height="44" rx="9" fill="#f8f5ef" />
+      <path d="M182 288H218M188 300H212" stroke="#b3261e" strokeWidth="4" strokeLinecap="round" />
+      <rect x="172" y="192" width="56" height="20" rx="6" fill="url(#pf-gold)" />
+      <g className="move move--lid">
+        <rect x="180" y="146" width="40" height="46" rx="14" fill="#8f1c17" />
+        <rect x="180" y="146" width="22" height="46" rx="11" fill="#c93329" />
+        <path d="M189 156V180" stroke="#f8f5ef" strokeOpacity="0.45" strokeWidth="4" strokeLinecap="round" />
+      </g>
+    </>
+  );
+}
+
 const drawings: Record<Art, () => React.ReactNode> = {
   sachet: Sachet,
+  perfume: Perfume,
   pipa: Pipa,
   hanfu: Hanfu,
   go: GoBoard,

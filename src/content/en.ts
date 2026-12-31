@@ -32,15 +32,44 @@ export const en: Content = {
     newTab: "opens in a new tab",
   },
   footer: {
-    company: "Serica LLC is a limited liability company registered in the United States.",
+    tagline: "Young people from the US and China, learning side by side.",
     independence:
-      "We are a private company. We are not part of the US or Chinese government, and we do not run the YES program.",
-    emailLabel: "Email",
+      "Serica LLC is a private company registered in the United States. We are not part of the US or Chinese government, and we do not run the YES program.",
+    emailLabel: "Questions?",
+    columns: [
+      {
+        title: "The exchange",
+        links: [
+          { label: "Program", href: "/program" },
+          { label: "YES and visas", href: "/yes-visa" },
+          { label: "Safety", href: "/safety" },
+          { label: "FAQ", href: "/faq" },
+        ],
+      },
+      {
+        title: "Serica",
+        links: [
+          { label: "About us", href: "/about" },
+          { label: "Contact", href: "/contact#email" },
+          { label: "Teachers and schools", href: "/contact#schools" },
+          { label: "Information session", href: "/contact#session" },
+        ],
+      },
+    ],
+    rights: "© 2026 Serica LLC. All rights reserved.",
   },
   notFound: {
     title: "This page doesn’t exist",
     body: "The address may have changed, or it was typed incorrectly.",
     home: "Go to the home page",
+  },
+
+  kinds: {
+    campus: "Campus",
+    youth: "Student exchange",
+    culture: "Hands-on culture",
+    science: "Science and technology",
+    city: "City life",
   },
 
   days: [
@@ -56,6 +85,7 @@ export const en: Content = {
     {
       city: "shanghai",
       title: "Meet the host university",
+      kinds: ["campus", "youth"],
       body: `Opening ceremony at ${hosts.shanghai?.en ?? "our host university"}, then a look around campus. You and the Chinese students tell each other about yourselves and your hometowns, and the day ends with a welcome dinner.`,
       plan: [
         { time: "Morning", what: `Opening ceremony at ${hosts.shanghai?.en ?? "our host university"}, then a look around campus.` },
@@ -66,6 +96,7 @@ export const en: Content = {
     {
       city: "shanghai",
       title: "Sharing traditions",
+      kinds: ["youth", "culture"],
       body: "Chinese students teach you something of theirs, and you teach them something of yours. You might try on hanfu, traditional Chinese dress, learn Go or Chinese chess, then show them how you play chess at home. The university will settle the exact activities.",
       plan: [
         { time: "Morning", what: "Chinese students lead the way. You might try on hanfu, traditional Chinese dress, and find out what the collar, sash and patterns mean, or learn Go or Chinese chess. The university will settle the exact activities." },
@@ -77,6 +108,7 @@ export const en: Content = {
     {
       city: "shanghai",
       title: "Make a scented sachet",
+      kinds: ["culture", "science"],
       body: "In the morning, see AI help design a perfume, then mix a bottle of your own. In the afternoon, learn about China’s long incense tradition, smell your way through the spices and herbs, and make a sachet to take home.",
       plan: [
         { time: "Morning", what: "A day about scent at the university’s own fragrance and cosmetics department. Find out how a modern perfume is put together, see a demonstration of AI perfume design, and mix a bottle of your own." },
@@ -88,6 +120,7 @@ export const en: Content = {
     {
       city: "shanghai",
       title: "Calligraphy and the pipa",
+      kinds: ["culture", "youth"],
       body: "Pick up some everyday Chinese and write characters with a brush. Then hear the pipa, a four-stringed lute, played up close and try it yourself. You’ll also meet student clubs that practice traditional arts.",
       plan: [
         { time: "Morning", what: "A Chinese lesson and a calligraphy lesson. Pick up some everyday phrases, then write characters with a brush." },
@@ -99,6 +132,7 @@ export const en: Content = {
     {
       city: "shanghai",
       title: "Exploring Shanghai",
+      kinds: ["city"],
       body: "Ancient Chinese art at Shanghai Museum East, then the Sihang Warehouse memorial and a walk along Suzhou Creek. In the evening, see the lights on the Bund and around Yu Garden.",
       plan: [
         { time: "Morning", what: "Shanghai Museum East, for ancient bronzes, ceramics, painting and calligraphy." },
@@ -108,10 +142,11 @@ export const en: Content = {
     },
     {
       city: "hangzhou",
-      title: "Train to Hangzhou",
-      body: "About an hour by high-speed train. In the afternoon we plan to visit the board games museum at the Hangzhou Go and chess center, where the Asian Games held its Go, Chinese chess and chess events.",
+      title: "High-speed rail to Hangzhou",
+      kinds: ["science", "city"],
+      body: "Ride China’s high-speed rail. Find your way around a huge station, hear how the network was built, and be in Hangzhou in about an hour. In the afternoon we plan to visit the board games museum at the Hangzhou Go and chess center, where the Asian Games held its Go, Chinese chess and chess events.",
       plan: [
-        { time: "Morning", what: "Take the high-speed train to Hangzhou, about an hour." },
+        { time: "Morning", what: "A ride on China’s high-speed rail. See how a huge station works, board a train on a line designed for 350 km/h (217 mph), and hear on the way how the network was built and how it changed the way people live and travel. It takes about an hour." },
         { time: "Afternoon", what: "We plan to visit the board games museum at the Hangzhou Go and chess center, where the Hangzhou Asian Games held its Go, Chinese chess and chess events." },
         { time: "Evening", what: "Free time." },
       ],
@@ -119,6 +154,7 @@ export const en: Content = {
     {
       city: "hangzhou",
       title: "West Lake, silk and tea",
+      kinds: ["culture", "city"],
       body: "Walk the Su Causeway across West Lake, then see how silk is made at the China National Silk Museum. In the afternoon, visit the China National Tea Museum and a Longjing tea garden, and sit down for a cup.",
       plan: [
         { time: "Morning", what: "Walk the Su Causeway across West Lake, past arched bridges with hills behind them. Then see how silk goes from cocoon to cloth at the China National Silk Museum." },
@@ -130,6 +166,7 @@ export const en: Content = {
     {
       city: "hangzhou",
       title: "A slow morning and a campus visit",
+      kinds: ["campus"],
       body: "Sleep in, or spend the morning as you like. In the afternoon we plan to visit a university campus in Hangzhou and see where Chinese students study and live.",
       plan: [
         { time: "Morning", what: "Nothing planned. Sleep in, or take it easy." },
@@ -140,6 +177,7 @@ export const en: Content = {
     {
       city: "chengdu",
       title: "Teahouses and Sichuan opera",
+      kinds: ["culture", "city"],
       body: "Fly to Chengdu, about three hours, and settle into the Heming Teahouse, which opened in 1923. Learn to drink from a lidded bowl, the way locals do. In the evening we plan to see Sichuan opera and its face changing.",
       plan: [
         { time: "Morning", what: "Fly to Chengdu, about three hours." },
@@ -151,6 +189,7 @@ export const en: Content = {
     {
       city: "chengdu",
       title: "A day with giant pandas",
+      kinds: ["science"],
       body: "Start early at the Chengdu Research Base of Giant Panda Breeding, watching the pandas eat bamboo, climb and play. In the afternoon, visit the panda museum, learn how they live and are protected, and help make their food.",
       plan: [
         { time: "Morning", what: "Reach the Chengdu Research Base of Giant Panda Breeding as it opens, when the pandas are most active, and watch them eat bamboo, climb and play." },
@@ -163,6 +202,7 @@ export const en: Content = {
     {
       city: "chengdu",
       title: "Chinese medicine at a university",
+      kinds: ["campus", "culture"],
       body: `We plan to visit ${chengduHost}, with its campus and museum. Get to know common herbs, find out how Chinese medicine turns up in everyday life, and try an activity with the students.`,
       plan: [
         { time: "Morning", what: `We plan to visit ${chengduHost}, with its campus and museum, and get to know common herbs and the ideas behind Chinese medicine.` },
@@ -173,6 +213,7 @@ export const en: Content = {
     {
       city: "chengdu",
       title: "Mahjong and a farewell",
+      kinds: ["culture", "youth"],
       body: "Learn where mahjong comes from and how it’s played in Sichuan, then sit down for a few games, with no money involved. If you know American mahjong, show us the difference. The closing ceremony and dinner are in the evening, and you get your certificate.",
       plan: [
         { time: "Morning", what: "A mahjong class. Learn where the game comes from and what the tiles mean, then play Sichuan mahjong, which uses just 108 tiles, four to a table. If you know American mahjong, show us how the two differ. No money is involved." },
@@ -196,7 +237,7 @@ export const en: Content = {
       name: "Shanghai",
       otherName: "上海",
       nights: "6 nights",
-      host: hosts.shanghai ? `Hosted by ${shanghaiHost}` : "To be hosted by a university in Shanghai",
+      host: `Host university: ${shanghaiHost}`,
       summary:
         "Make a scented sachet, write with a brush and try the pipa alongside Chinese students, then see the museums, the Bund and the old town.",
     },
@@ -204,16 +245,16 @@ export const en: Content = {
       name: "Hangzhou",
       otherName: "杭州",
       nights: "3 nights",
-      host: `A visit to ${hangzhouHost}`,
+      host: `Planned visit: ${hangzhouHost}`,
       arrive: "About 1 hour by train from Shanghai",
       summary:
-        "Walk along West Lake, see how silk is made, drink Longjing tea in a tea garden, and visit a university campus.",
+        "Arrive by high-speed train, walk along West Lake, see how silk is made, drink Longjing tea in a tea garden, and visit a university campus.",
     },
     chengdu: {
       name: "Chengdu",
       otherName: "成都",
       nights: "4 nights",
-      host: `A visit to ${chengduHost}`,
+      host: `Planned visit: ${chengduHost}`,
       arrive: "About 3 hours by air from Hangzhou",
       summary:
         "Lidded bowls of tea, Sichuan opera, mahjong and giant pandas, and a visit to a university to learn about Chinese medicine.",
@@ -233,7 +274,30 @@ export const en: Content = {
       { label: "When", value: "Early April or early May 2027" },
       { label: "Group", value: "About 30 people" },
       { label: "Ages", value: "16 and up" },
+      { label: "First-group price", value: "$2,399, plus international flights" },
+      { label: "Scholarships", value: "Up to 20% back" },
     ],
+    why: {
+      title: "Why Serica",
+      items: [
+        {
+          title: "Real time with Chinese students",
+          body: "Take classes, eat lunch and spend whole days on campus together, and see what student life is like on the other side.",
+        },
+        {
+          title: "Learn by doing",
+          body: "Make a sachet, mix a perfume, write with a brush and taste Longjing tea where it grows.",
+        },
+        {
+          title: "It goes both ways",
+          body: "You’ll learn about China, and you’ll share your own hobbies, traditions and hometown in return.",
+        },
+        {
+          title: "Organized with care",
+          body: "Two leaders travel with the group, families get a briefing before departure, and we plan insurance and emergency support for the stay in China.",
+        },
+      ],
+    },
     board: {
       title: "Fourteen days, one at a time",
       label: "Draft itinerary, one marker for each day",
@@ -253,6 +317,13 @@ export const en: Content = {
           name: "Make a scented sachet",
           body: "Smell your way through traditional spices and herbs, pick the ones you like, and make a sachet to take home.",
           alt: "A red embroidered sachet hanging from a knotted cord, with star anise and cinnamon beside it",
+        },
+        {
+          art: "perfume",
+          city: "shanghai",
+          name: "Mix your own perfume",
+          body: "See AI help design a scent, find out how a modern perfume is put together, then blend a bottle of your own.",
+          alt: "A glass bottle of amber perfume, with a formula of dots and fine lines rising above it",
         },
         {
           art: "pipa",
@@ -311,7 +382,7 @@ export const en: Content = {
       items: [
         {
           title: "Two leaders for the whole trip",
-          body: "One leader from the US and one from China stay with the group from arrival to departure.",
+          body: "One leader from the US and one from China stay with the group from arrival in Shanghai until departure from Chengdu.",
         },
         {
           title: "Insurance in China",
@@ -337,6 +408,8 @@ export const en: Content = {
           rows: [
             { label: "Route", value: "Shanghai, Hangzhou and Chengdu, 14 days and 13 nights" },
             { label: "Group", value: "About 30 people, aged 16 and up" },
+            { label: "First-group price", value: "$2,399 per person, plus international flights" },
+            { label: "Scholarships", value: "Eight, each giving back 10% of the price. [See the rules](/program#scholarship)" },
             ...(hosts.shanghai ? [{ label: "Shanghai host", value: hosts.shanghai.en }] : []),
             ...(hosts.chengdu ? [{ label: "Chengdu university", value: hosts.chengdu.en }] : []),
           ],
@@ -345,7 +418,7 @@ export const en: Content = {
           title: "Still open",
           rows: [
             { label: "Dates", value: "Early April or early May 2027, to be agreed with the host universities" },
-            { label: "Price", value: "To be published in writing before anyone is asked to pay" },
+            { label: "Full price list and refund terms", value: "To be published before applications open" },
             ...(hosts.shanghai && hosts.hangzhou
               ? []
               : [
@@ -361,8 +434,9 @@ export const en: Content = {
     },
     closing: {
       title: "Hear from us when dates are set",
-      body: "Leave your email and we’ll send you the dates, the price and an invitation to the information session as soon as we have them.",
+      body: "Leave your email and we’ll send you the dates, news of when applications open and an invitation to the information session.",
       email: "Prefer email? Write to",
+      more: "For parents and schools",
     },
   },
 
@@ -373,7 +447,7 @@ export const en: Content = {
     title: "14 days in Shanghai, Hangzhou and Chengdu",
     lead: "Six nights in Shanghai, three in Hangzhou and four in Chengdu, from sachet making and pipa with Chinese students to Sichuan opera and giant pandas.",
     draft:
-      "This is a draft. The final itinerary will be confirmed after you sign up, and you’ll get it in writing. We’re still agreeing dates and visits with our hosts, so the order or a particular visit may change.",
+      "This is a draft. The final itinerary will be confirmed after you sign up, and you’ll get it in writing before departure. We’re still agreeing dates and visits with our hosts, so the order or a particular visit may change.",
     dayLabel: (n) => `Day ${n}`,
     pace: {
       id: "pace",
@@ -386,7 +460,7 @@ export const en: Content = {
             "The plan is to stay near the host university for the first four nights in Shanghai and in the city center for the last two, then near West Lake in Hangzhou and in the center of Chengdu.",
             "Most meals are shared with the group. Sichuan food is spicy, so we’ll ask restaurants in Chengdu to go easy on the chili.",
             "Two people to a room, with rooms assigned by gender.",
-            "A private coach for travel inside each city.",
+            "We arrange group travel inside each city, by private coach or metro.",
           ],
         },
       ],
@@ -395,9 +469,80 @@ export const en: Content = {
       id: "cost",
       title: "What it costs",
       blocks: [
-        "We haven’t set the price yet. We’re still confirming which costs in China our hosts will cover.",
-        "You will pay for your own international flights. The whole group plans to take the same flights, seated together where possible, and we expect you to pay the airline or ticket agent directly. Before anyone is asked to pay us, we’ll publish the price with a written list of what it includes and what it doesn’t.",
-        "Registering interest is free.",
+        {
+          rows: [
+            {
+              label: "First-group price",
+              value: "$2,399 per person, for the spring 2027 group.",
+            },
+            {
+              label: "International flights",
+              value: "The whole group plans to take the same flights, seated together where possible. We expect you to pay the airline or ticket agent directly.",
+            },
+            { label: "Registering interest", value: "Free, and it doesn’t commit you to anything." },
+          ],
+        },
+        "Nobody will be asked to pay before applications open. See [what the price covers](/program#included).",
+      ],
+    },
+    included: {
+      id: "included",
+      title: "What the price covers",
+      blocks: [
+        "This is what we plan to cover with the first-group price of $2,399. We’ll publish the final list and the refund terms in writing before applications open.",
+        {
+          panels: [
+            {
+              title: "Included",
+              list: [
+                "Hotels: 13 nights in shared rooms, with 6 in Shanghai, 3 in Hangzhou and 4 in Chengdu.",
+                "Meals: the ones in the itinerary, with a welcome dinner and a farewell dinner.",
+                "Travel inside China: airport transfers, group travel in each city, the high-speed train to Hangzhou and the flight to Chengdu.",
+                "Activities: planned classes, tickets and workshops, such as the panda day, Sichuan opera and mahjong.",
+                "Insurance: accidents, medical care and emergency evacuation while in China.",
+                "Support: two leaders, a briefing before you go, help with your visa documents and a certificate.",
+              ],
+            },
+            {
+              title: "Not included",
+              list: [
+                "International flights, which you pay for directly with the airline or ticket agent.",
+                "Your passport, and any visa costs.",
+                "Personal spending, such as shopping, snacks and anything you arrange yourself.",
+                "Phone costs, such as roaming.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    scholarship: {
+      id: "scholarship",
+      title: "Film your trip, get money back",
+      blocks: [
+        "We’re offering our first group eight scholarships. Each one gives you back 10% of the price, about $240. You can get one of each kind, for up to 20% back. We pay it within a month after the program ends.",
+        {
+          panels: [
+            {
+              title: "Travel vlog: 5 scholarships",
+              list: [
+                "For the first five participants to pay.",
+                "Film a vlog about the exchange during the trip, and post it on your own TikTok or Instagram.",
+                "Give Serica permission to show it on this website.",
+              ],
+            },
+            {
+              title: "Most-watched videos: 3 scholarships",
+              list: [
+                "Open to everyone in the group.",
+                "We count the views 15 days after the program ends. Every trip video you’ve posted by then counts, so you can also post after you get home.",
+                "The three participants with the most views get one each.",
+              ],
+            },
+          ],
+        },
+        "TikTok and Instagram are usually blocked on local networks in mainland China, so you’ll need [roaming](/safety#phones) to post while you’re there. You can also wait and post from home.",
+        "The US Federal Trade Commission expects you to say clearly in the video that Serica is giving you money back, or might. Participants under 18 need a parent’s or guardian’s written consent. The filming rules will be in the participation agreement.",
       ],
     },
   },
@@ -416,7 +561,7 @@ export const en: Content = {
           blocks: [
             "YES stands for Young Envoys Scholarship. It grew out of an invitation China made in November 2023 for 50,000 young Americans to visit on exchange and study programs. It now also welcomes young people from Europe and Australia. In September 2026 China announced a further invitation, to 100,000 young Americans over the next five years.",
             "The China Education Association for International Exchange (CEAIE) runs YES, with support from the Chinese government.",
-            "“Scholarship” is part of the name. It doesn’t mean that each participant is given scholarship money.",
+            "“Scholarship” is part of the name. It doesn’t mean that each participant is given scholarship money. We’re applying to YES for invitation letters only. Serica’s own first-group scholarships are separate, and you can [read the rules here](/program#scholarship).",
           ],
         },
         {
@@ -436,7 +581,7 @@ export const en: Content = {
                 "You’re 16 or older. Applicants aged 16 and 17 need written consent from a parent or guardian.",
                 "You’re a citizen of the United States, a European country or Australia.",
                 "YES generally accepts people aged 13 to 45. If you’re over 45, write to us first, because you may not be able to get an invitation letter.",
-                "YES requires an accompanying guardian for participants under 18. We’ll explain the arrangements for this group in writing before you apply.",
+                "YES requires an accompanying guardian for participants under 18. We’ll explain who that will be, in writing, before you apply. [Parents don’t travel with the group](/faq#parents).",
               ],
             },
             "Chinese citizens can’t take part through YES, even if they study in the US. If you hold more than one nationality or aren’t sure where you stand, [write to us](/contact) before you apply.",
@@ -470,7 +615,7 @@ export const en: Content = {
                 },
                 {
                   title: "Apply and confirm your place",
-                  body: "You’ll get the itinerary, the price and the participation agreement in writing before you decide.",
+                  body: "We’ll publish the itinerary, the price and the participation agreement before applications open, so you can read them before you decide. If you’re accepted, you sign the agreement, and payments follow its schedule.",
                 },
                 {
                   title: "Invitation letter",
@@ -520,7 +665,8 @@ export const en: Content = {
           blocks: [
             {
               list: [
-                "One leader from the US and one from China stay with the group for the whole trip.",
+                "One leader from the US and one from China stay with the group from arrival in Shanghai until departure from Chengdu.",
+                "The whole group plans to take the same flights. The program ends when everyone is back in the US.",
                 "Leaders will pass a background check and complete training before departure.",
                 "Leaders will take a roll call every day.",
                 "Families will have an emergency number that is answered 24 hours a day.",
@@ -534,7 +680,7 @@ export const en: Content = {
           blocks: [
             "Participants aged 16 and 17 need written consent from a parent or guardian. They will room separately from adults, and rooms are assigned by gender.",
             "Participants under 18 may not go out on their own in China. In free time, a leader or an accompanying teacher goes with them.",
-            "YES requires an accompanying guardian for participants under 18. We’ll explain the arrangements for this group in writing before you apply.",
+            "YES requires an accompanying guardian for participants under 18. We’ll explain who that will be, in writing, before you apply. [Parents don’t travel with the group](/faq#parents).",
           ],
         },
         {
@@ -638,14 +784,23 @@ export const en: Content = {
           id: "cost",
           title: "How much does it cost?",
           blocks: [
-            "We haven’t set the price yet. We’ll publish it in writing, with a list of what’s included, before anyone is asked to pay. You will pay for your own international flights, and we expect that payment to go straight to the airline or ticket agent.",
+            "$2,399 per person for our first group, in spring 2027.",
+            "The price is planned to include hotels, meals in the itinerary, group travel inside China, planned tickets and activities, and insurance for the stay in China. International flights, personal spending, and passport or visa costs are extra. See [what the price covers](/program#included).",
           ],
         },
         {
           id: "scholarship",
-          title: "Will I receive a scholarship?",
+          title: "Are there scholarships?",
           blocks: [
-            "Please don’t count on one. “Scholarship” is part of the YES program’s name, and we can’t promise money to individual participants.",
+            "Yes. For our first group, in spring 2027, there are eight. Each one gives you back 10% of the price, about $240:",
+            {
+              list: [
+                "Five go to the first five participants to pay, who film a vlog during the trip and post it on their own TikTok or Instagram.",
+                "Three go to the participants whose trip videos have the most views 15 days after the program ends. Videos you post after you get home count too.",
+              ],
+            },
+            "You can get one of each, for up to 20% back, paid within a month after the program ends. [Read the full rules](/program#scholarship).",
+            "The money comes from Serica, not from YES. “Scholarship” is part of the YES program’s name, and it doesn’t mean that each participant is given money.",
           ],
         },
         {
@@ -682,6 +837,13 @@ export const en: Content = {
           blocks: ["No. A leader or an accompanying teacher goes with them, including in free time."],
         },
         {
+          id: "parents",
+          title: "Can a parent come along?",
+          blocks: [
+            "Places are for participants only, and parents don’t travel with the group. If a parent wants to be in China at the same time, they arrange their own visa, flights, hotel and plans. We can’t help with their visa or book rooms for them, and we aren’t responsible for their trip.",
+          ],
+        },
+        {
           id: "food",
           title: "What if I have allergies or a special diet?",
           blocks: [
@@ -713,7 +875,7 @@ export const en: Content = {
           id: "certificate",
           title: "Do I get a certificate?",
           blocks: [
-            "Yes. Participants who complete the program receive a certificate at the closing ceremony. It isn’t college credit.",
+            `Yes. Participants who complete the program receive a certificate from ${shanghaiHost} at the closing ceremony. It isn’t college credit.`,
           ],
         },
         {
@@ -842,7 +1004,7 @@ export const en: Content = {
       metaTitle: "Website terms | Serica",
       description: "The terms that apply to using sericausa.com.",
       title: "Website terms",
-      lead: "Last updated December 27, 2026. These terms cover this website. They are not the agreement for joining a trip.",
+      lead: "Last updated December 30, 2026. These terms cover this website. They are not the agreement for joining a trip.",
       sections: [
         {
           id: "information",
@@ -855,7 +1017,7 @@ export const en: Content = {
           id: "joining",
           title: "Joining a program",
           blocks: [
-            "Registering interest doesn’t reserve a place and doesn’t commit you or us. If you’re accepted, you’ll receive a separate written participation agreement. That agreement, and not this website, will set out the terms of the trip.",
+            "Registering interest doesn’t reserve a place and doesn’t commit you or us. If you’re accepted, you’ll receive a separate written participation agreement. We’ll publish the text before applications open. The agreement you sign, and not this website, will set out the terms of the trip.",
           ],
         },
         {
@@ -884,7 +1046,7 @@ export const en: Content = {
       metaTitle: "Refunds | Serica",
       description: "Serica isn’t taking payments yet. How refund terms will work for the spring 2027 exchange.",
       title: "Refunds",
-      lead: "Last updated December 27, 2026. We aren’t taking any payments yet, and registering interest is free.",
+      lead: "Last updated December 30, 2026. We aren’t taking any payments yet, and registering interest is free.",
       sections: [
         {
           id: "before-you-pay",

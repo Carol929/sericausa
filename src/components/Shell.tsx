@@ -55,21 +55,38 @@ export function Shell({
         </main>
         <footer className="site-footer">
           <div className="site-footer__grid">
-            <Logo size={56} />
-            <div className="site-footer__company">
-              <p>{footer.company}</p>
-              <p>{footer.independence}</p>
+            <div className="site-footer__brand">
+              <Logo size={56} />
+              <p>{footer.tagline}</p>
               <p>
-                {footer.emailLabel} <a href={`mailto:${site.email}`}>{site.email}</a>
+                {footer.emailLabel}
+                <br />
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </p>
             </div>
-            <ul className="site-footer__links">
-              {[...ui.nav, ...ui.legalNav].map((item) => (
+            {footer.columns.map((column) => (
+              <div key={column.title}>
+                <h2>{column.title}</h2>
+                <ul>
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <a href={localPath(locale, link.href)}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="site-footer__legal">
+            <p>{footer.independence}</p>
+            <ul>
+              {ui.legalNav.map((item) => (
                 <li key={item.slug}>
                   <a href={localPath(locale, `/${item.slug}`)}>{item.label}</a>
                 </li>
               ))}
             </ul>
+            <p>{footer.rights}</p>
           </div>
         </footer>
         <SmoothScroll />

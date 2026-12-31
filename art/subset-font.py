@@ -18,7 +18,7 @@ source = sys.argv[1] if len(sys.argv) > 1 else r"C:\Windows\Fonts\NotoSerifSC-VF
 
 # Headings come from the Chinese content; taking every character there keeps this simple and complete.
 text = (root / "src/content/zh.ts").read_text(encoding="utf8")
-titles = " ".join(re.findall(r'(?:title|name|nights|intro|citiesTitle)\s*:\s*(\[[^\]]*\]|"[^"]*"|`[^`]*`)', text))
+titles = " ".join(re.findall(r'(?:title|name|group|nights|intro|citiesTitle)\s*:\s*(\[[^\]]*\]|"[^"]*"|`[^`]*`)', text))
 extra = "上海杭州成都，。、？！：；（）“”《》0123456789 第天晚页面没有找到返回首页"
 chars = sorted({ch for ch in titles + extra if ord(ch) > 31})
 

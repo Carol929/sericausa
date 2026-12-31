@@ -619,6 +619,8 @@ button {
   font-size: clamp(1.4rem, 1rem + 1.5vw, 2.25rem);
   font-weight: 600;
   line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .intro__facts {
@@ -932,7 +934,7 @@ button {
   font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem);
 }
 
-.route__text p:last-child {
+.route__text h3 + p {
   max-width: 32rem;
   font-size: 1.125rem;
 }
@@ -1027,6 +1029,70 @@ button {
   }
 }
 
+/* What sort of activity a day is about */
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.kinds li {
+  margin: 0;
+  padding: 0.15rem 0.8rem;
+  border-radius: 99rem;
+  background: var(--sandstone);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.route__text .kinds {
+  margin-top: 1.1rem;
+}
+
+.itinerary .kinds {
+  margin-top: 0.7rem;
+}
+
+/* Why Serica */
+
+.why {
+  padding-block: var(--section) 0;
+}
+
+.why ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 7vw, 7rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+.why li {
+  padding-top: 1.6rem;
+  border-top: 2px solid var(--champagne);
+}
+
+.why h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+
+.why li p {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+
+@media (max-width: 52rem) {
+  .why ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* What the trip includes, one drawing each */
 
 .experiences {
@@ -1039,8 +1105,8 @@ button {
 
 .experiences ul {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(2.5rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 3rem);
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
   padding: 0;
   list-style: none;
@@ -1101,6 +1167,11 @@ button {
   .experiences h3 {
     font-size: 1.25rem;
   }
+
+  /* An odd one out takes the whole row. */
+  .experiences li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Parents */
@@ -1156,13 +1227,13 @@ button {
 
 .status__groups {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
 .status__groups > div {
-  padding: clamp(1.5rem, 3vw, 2.75rem);
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
   border-radius: calc(var(--round) * 0.75);
   background: var(--ivory);
 }
@@ -1216,6 +1287,10 @@ button {
 
 .closing .button {
   margin-top: 2.25rem;
+}
+
+.closing .closing__more {
+  font-weight: 600;
 }
 
 .closing .closing__note {
@@ -1317,7 +1392,7 @@ button {
   list-style: none;
 }
 
-.itinerary li + li {
+.itinerary ol > li + li {
   margin-top: clamp(2.5rem, 5vw, 4.25rem);
 }
 
@@ -1376,6 +1451,18 @@ button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3.5rem clamp(2rem, 7vw, 7rem);
   padding-block: var(--section);
+}
+
+.itinerary-notes :is(#included, #scholarship) {
+  grid-column: 1 / -1;
+}
+
+.itinerary-notes :is(#included, #scholarship) .prose {
+  max-width: none;
+}
+
+.itinerary-notes :is(#included, #scholarship) p {
+  max-width: 46rem;
 }
 
 .itinerary-notes h2 {
@@ -1446,6 +1533,17 @@ button {
   list-style: none;
 }
 
+.prose-page nav strong {
+  display: block;
+  margin-top: 1.1rem;
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.prose-page nav li:first-child strong {
+  margin-top: 0.4rem;
+}
+
 .prose-page nav a {
   display: inline-block;
   padding-block: 0.3rem;
@@ -1464,6 +1562,70 @@ button {
 
 .prose section + section {
   margin-top: 4rem;
+}
+
+/* Questions in groups: the group is the heading. */
+.prose--grouped section + section {
+  margin-top: 2.25rem;
+}
+
+.prose--grouped section > h3 {
+  font-size: 1.375rem;
+}
+
+.prose--grouped section > h3 + * {
+  margin-top: 0.5rem;
+}
+
+.prose__group {
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--champagne);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+}
+
+section + .prose__group {
+  margin-top: 4.5rem;
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.rows > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rows dt {
+  font-weight: 600;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.panels > div {
+  padding: 1.5rem 1.6rem 1.7rem;
+  border-radius: 1.5rem;
+  background: var(--sandstone);
+}
+
+.panels h3 {
+  margin-bottom: 0.7rem;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 40rem) {
+  .rows > div,
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .prose section > h2 {
@@ -1550,17 +1712,22 @@ button {
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: auto minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 2rem clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(2.5rem, 6vw, 5rem) calc(var(--gutter) - var(--inset));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(2.5rem, 6vw, 5rem) calc(var(--gutter) - var(--inset)) clamp(2rem, 4vw, 3rem);
 }
 
-.site-footer__company p + p {
-  margin-top: 0.75rem;
+.site-footer__brand p {
+  max-width: 24rem;
+  margin-top: 1.1rem;
 }
 
-.site-footer__company {
-  max-width: 34rem;
+.site-footer h2 {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--champagne);
 }
 
 .site-footer a {
@@ -1575,25 +1742,46 @@ button {
   outline-color: #fff;
 }
 
-.site-footer__links {
-  columns: 2;
+.site-footer ul {
   padding: 0;
   list-style: none;
 }
 
-.site-footer__links a {
+.site-footer__grid ul {
+  margin-top: 0.5rem;
+}
+
+.site-footer li a {
   display: inline-block;
   padding-block: 0.3rem;
   text-decoration: none;
 }
 
-.site-footer__links a:hover {
+.site-footer__legal {
+  display: grid;
+  gap: 1rem;
+  margin-inline: calc(var(--gutter) - var(--inset));
+  padding-block: 1.75rem clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid rgb(248 245 239 / 0.18);
+}
+
+.site-footer__legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+.site-footer li a:hover {
   text-decoration: underline;
 }
 
 @media (max-width: 52rem) {
   .site-footer__grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
   }
 }
 

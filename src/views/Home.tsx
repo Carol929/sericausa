@@ -12,7 +12,7 @@ import { site, type Locale } from "@/site";
 const route: City[] = ["shanghai", "hangzhou", "chengdu"];
 
 export function Home({ locale }: { locale: Locale }) {
-  const { home, days, cities, ui } = getContent(locale);
+  const { home, days, cities, kinds, ui } = getContent(locale);
   const otherLanguage = locale === "en" ? "zh-CN" : "en";
   const organization = {
     "@context": "https://schema.org",
@@ -96,6 +96,20 @@ export function Home({ locale }: { locale: Locale }) {
         })}
       </section>
 
+      <section className="wrap why">
+        <h2>{home.why.title}</h2>
+        <ul>
+          {home.why.items.map((item) => (
+            <li key={item.title}>
+              <Reveal>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="wrap section days" aria-labelledby="days-title">
         <Reveal>
           <div className="section__head">
@@ -111,6 +125,7 @@ export function Home({ locale }: { locale: Locale }) {
               title: day.title,
               body: day.body,
               heading: home.board.day(i + 1, cities[day.city].name),
+              kinds: day.kinds?.map((kind) => kinds[kind]),
             }))}
             cities={route.map((key) => ({ key, name: cities[key].name, nights: cities[key].nights }))}
           />
@@ -185,6 +200,11 @@ export function Home({ locale }: { locale: Locale }) {
           <h2>{home.closing.title}</h2>
           <p>{home.closing.body}</p>
           <RegisterButton locale={locale} className="button--light" />
+          <p className="closing__more">
+            <SmartLink href="/contact" locale={locale}>
+              {home.closing.more}
+            </SmartLink>
+          </p>
           <p className="closing__note">
             {ui.registerNote}
             <br />

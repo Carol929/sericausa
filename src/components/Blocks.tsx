@@ -22,6 +22,38 @@ export function Blocks({ blocks, locale }: { blocks: Block[]; locale: Locale }) 
         </ul>
       );
     }
+    if ("rows" in block) {
+      return (
+        <dl key={i} className="rows">
+          {block.rows.map((row) => (
+            <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>
+                <RichText text={row.value} locale={locale} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      );
+    }
+    if ("panels" in block) {
+      return (
+        <div key={i} className="panels">
+          {block.panels.map((panel) => (
+            <div key={panel.title}>
+              <h3>{panel.title}</h3>
+              <ul>
+                {panel.list.map((item) => (
+                  <li key={item}>
+                    <RichText text={item} locale={locale} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+    }
     return (
       <ol key={i} className="steps">
         {block.steps.map((step) => (

@@ -10,7 +10,7 @@ import type { Locale } from "@/site";
 const route: City[] = ["shanghai", "hangzhou", "chengdu"];
 
 export function Program({ locale }: { locale: Locale }) {
-  const { program, days, cities, ui } = getContent(locale);
+  const { program, days, cities, kinds, ui } = getContent(locale);
   const numbered = days.map((day, i) => ({ ...day, n: i + 1 }));
 
   return (
@@ -47,6 +47,13 @@ export function Program({ locale }: { locale: Locale }) {
                             <span className="visually-hidden">{program.dayLabel(day.n)}: </span>
                             {day.title}
                           </h3>
+                          {day.kinds && (
+                            <ul className="kinds">
+                              {day.kinds.map((kind) => (
+                                <li key={kind}>{kinds[kind]}</li>
+                              ))}
+                            </ul>
+                          )}
                           <dl>
                             {day.plan.map((part) => (
                               <div key={part.time}>
@@ -66,7 +73,7 @@ export function Program({ locale }: { locale: Locale }) {
         })}
       </div>
       <div className="wrap itinerary-notes">
-        {[program.pace, program.cost].map((section) => (
+        {[program.pace, program.cost, program.included, program.scholarship].map((section) => (
           <section key={section.id} id={section.id}>
             <h2>{section.title}</h2>
             <div className="prose">
